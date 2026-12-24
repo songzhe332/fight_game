@@ -1,0 +1,49 @@
+package com.game.unit;
+
+public abstract class UnitImpl implements Unit{
+    private float hp;
+    private float damage;
+    private String name;
+    private boolean isPlaceHolder;
+
+    public UnitImpl(){
+        this(0.0f,0.0f,"");
+    }
+
+    public UnitImpl(float hp,float damage,String name){
+        this.hp = hp;
+        this.damage = damage;
+        this.name = name;
+    }
+
+    @Override
+    public void attack(UnitImpl target) {
+        target.setHp(target.hp - damage);
+        System.out.println(name + "攻击了" + target.name);
+    }
+
+    public void setHp(float hp) {
+        this.hp = hp;
+    }
+
+    public float getHp() {
+        return hp;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public String toString() {
+        return name;
+    }
+
+    public boolean isPlaceHolder() {
+        return isPlaceHolder;
+    }
+
+    public void setPlaceHolder(boolean placeHolder) {
+        isPlaceHolder = placeHolder;
+    }
+}
