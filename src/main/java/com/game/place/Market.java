@@ -2,6 +2,7 @@ package com.game.place;
 
 import com.game.Constants;
 import com.game.Game;
+import com.game.Player;
 import com.game.item.Apple;
 import com.game.item.Item;
 
@@ -36,8 +37,13 @@ public class Market extends Place{
             int howMany = Integer.parseInt(Constants.SCANNER.nextLine());
             for (Item item : items) {
                 if (item.getName().equals(what)) {
+                    Player player = Game.getGame().getPlayer();
                     for (int i = 1; i <= howMany; i++) {
-                        Game.getGame().getPlayer().buy(item);
+                        if(item.getPrice() > player.getMoney()){
+                            System.out.println("你所拥有的钱不够买剩下的商品，停止购买");
+                            break;
+                        }
+                        player.buy(item);
                     }
                     break;
                 }
