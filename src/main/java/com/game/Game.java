@@ -182,6 +182,10 @@ public class Game {
             String input = SCANNER.nextLine();
             if ("是".equals(input) || "对".equals(input)) {
                 player.setCheater(true);
+                System.out.println("已开启作弊");
+            }
+            else {
+                System.out.println("未开启作弊");
             }
         }
         else {
@@ -196,7 +200,9 @@ public class Game {
     public void showPlayerInfo(){
         StringBuilder infoBuilder = new StringBuilder();
         infoBuilder.append("钱：")
-                .append(player.getMoney());
+                .append(player.getMoney())
+                .append("是否作弊：")
+                .append(player.isCheater() ? "是" : "否");
         System.out.println(infoBuilder);
     }
 }
