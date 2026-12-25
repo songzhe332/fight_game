@@ -24,7 +24,8 @@ public class Market extends Place{
 
     public void showMarket(){
         StringBuilder marketBuilder = new StringBuilder();
-        marketBuilder.append("欢迎来到" + getName())
+        marketBuilder.append("欢迎来到")
+                .append(getName())
                 .append("\n")
                 .append("以下是我们的商品：")
                 .append(items)
