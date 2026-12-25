@@ -81,7 +81,17 @@ public class Turn {
                 System.out.println("你要进行什么操作 1 攻击、2 防御、3 查看状态、4 逃跑");
                 int action = Integer.parseInt(SCANNER.nextLine());
                 switch (action) {
-                    case 1 -> attack();
+                    case 1 -> {
+                        attack();
+                        Controllable current = currentControllable;
+                        int index = getControllablesInTeam().indexOf(current);
+                        if(index < getControllablesInTeam().size() - 1) {
+                            setCurrentControllable(getControllablesInTeam().get(index + 1));
+                        }
+                        else {
+                            setCurrentControllable(getControllablesInTeam().get(0));
+                        }
+                    }
                     case 3 -> {
                         viewStatus();
                         return false;
