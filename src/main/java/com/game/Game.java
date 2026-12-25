@@ -1,5 +1,8 @@
 package com.game;
 
+import com.game.place.Market;
+import com.game.place.MoneyTree;
+import com.game.place.Place;
 import com.game.unit.Controllable;
 import com.game.unit.Unit;
 import com.game.unit.Units;
@@ -7,28 +10,44 @@ import com.game.unit.Units;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Game {
     private static final Scanner SCANNER = Constants.SCANNER;
     private Turn turn = new Turn();
     private boolean isRunning;
+    private Place currentPlace;
+    private Place[] places = {
+            new Market("超市"),
+            new MoneyTree("摇钱树")
+    };
+    private Player player = new Player();
+    private static Game game;
     public static void main(String[] args) {
         Game game = new Game();
         game.run();
     }
 
+    public Game(){
+        game = this;
+    }
+
     public void run(){
         isRunning = true;
+        currentPlace = places[0];
         while(isRunning) {
-            System.out.println("请选择操作，1 开始战斗、2 编辑编队、3 查看敌我信息、4 退出");
+            System.out.println("请选择操作，1 开始战斗、2 编辑编队、3 查看敌我信息、4 与场景交互、5 前往某处场景、6 更多、7 退出");
             try {
                 int input = Integer.parseInt(SCANNER.nextLine());
                 switch (input) {
                     case 1 -> startFighting();
                     case 2 -> editTeam();
                     case 3 -> viewStatus();
-                    case 4 -> isRunning = false;
+                    case 4 -> interactWithPlace();
+                    case 5 -> enterPlace();
+                    case 6 -> viewMore();
+                    case 7 -> isRunning = false;
                     default -> noImpl();
                 }
             } catch (NumberFormatException e) {
@@ -102,5 +121,60 @@ public class Game {
 
     public static void noImpl(){
         System.out.println("该功能未实现");
+    }
+
+    public void interactWithPlace(){
+        if(currentPlace != null) {
+            currentPlace.doAction();
+        }
+        else {
+            System.out.println("请先前往一处地点");
+        }
+    }
+
+    public void enterPlace(){
+        StringBuilder placeBuilder = new StringBuilder();
+        placeBuilder.append("当前场景：")
+                .append(currentPlace != null ? currentPlace : "初始场景")
+                .append("\n")
+                .append("你要去哪")
+                .append(Arrays.toString(places));
+        System.out.println(placeBuilder);
+        String where = SCANNER.nextLine();
+        for(Place place : places){
+            if(where.equals(place.getName())){
+                if(currentPlace != null){
+                    currentPlace.quit();
+                }
+                currentPlace = place;
+                place.enter();
+                break;
+            }
+        }
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    public static Game getGame() {
+        return game;
+    }
+
+    public void viewMore(){
+        StringBuilder moreBuilder = new StringBuilder();
+        moreBuilder.append("1 查看玩家信息");
+        System.out.println(moreBuilder);
+        int input = Integer.parseInt(SCANNER.nextLine());
+        switch (input){
+            case 1 -> showPlayerInfo();
+        }
+    }
+
+    public void showPlayerInfo(){
+        StringBuilder infoBuilder = new StringBuilder();
+        infoBuilder.append("钱：")
+                .append(player.getMoney());
+        System.out.println(infoBuilder);
     }
 }
