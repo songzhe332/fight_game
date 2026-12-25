@@ -83,7 +83,7 @@ public class Turn {
                 controllable.setDied(true);
             }
         }
-        if(diedEnemyCount >= enemies.size() || enemies.isEmpty()){
+        if(diedEnemyCount >= enemies.size() && enemies.isEmpty()){
             System.out.println("敌方单位均已死亡，战斗结束");
             isFighting = false;
         }
