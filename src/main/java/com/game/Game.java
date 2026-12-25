@@ -4,9 +4,8 @@ import com.game.place.Forest;
 import com.game.place.Market;
 import com.game.place.MoneyTree;
 import com.game.place.Place;
-import com.game.unit.Controllable;
-import com.game.unit.Unit;
-import com.game.unit.Units;
+import com.game.unit.*;
+import com.game.unit.zombie.Zombie;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -26,6 +25,9 @@ public class Game {
     };
     private Player player = new Player(new Inventory());
     private static Game game;
+    private Enemy[] enemiesCanAddToTeam = {
+            new Zombie()
+    };
     public static void main(String[] args) {
         Game game = new Game();
         game.run();
@@ -42,7 +44,7 @@ public class Game {
 
     public void tickNuke(){
         if(currentPlace instanceof Forest forest){
-            if(forest.isNuked()){
+            if(forest.isNuked() && !forest.hasClothe()){
                 getTurn().getControllablesInTeam().forEach(controllable -> controllable.setHp(controllable.getHp() - 1.5f));
                 System.out.println("此处有辐射！");
             }
@@ -181,6 +183,10 @@ public class Game {
 
     public static Game getGame() {
         return game;
+    }
+
+    public Place[] getPlaces() {
+        return places;
     }
 
     public void viewMore(){

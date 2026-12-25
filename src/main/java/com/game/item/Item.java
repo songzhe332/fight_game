@@ -66,4 +66,8 @@ public abstract class Item implements Cloneable{
         }
         return false;
     }
+
+    public void setCanUse(boolean canUse) {
+        this.canUse = canUse;
+    }
 }

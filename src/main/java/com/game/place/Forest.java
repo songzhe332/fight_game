@@ -2,6 +2,8 @@ package com.game.place;
 
 import com.game.Constants;
 import com.game.Game;
+import com.game.item.AntiRadiationClothe;
+import com.game.item.Item;
 
 /**
  * 森林会在一段时间后被核弹袭击
@@ -33,12 +35,24 @@ public class Forest extends Place{
     public void waitForNuke(){
         if(Constants.RANDOM.nextInt(100) <= 5){
             System.out.println(getName() + "被核弹袭击了");
-            Game.getGame().getTurn().getControllablesInTeam().forEach(controllable -> controllable.setHp(0.0f));
+            if(hasClothe()) {
+                Game.getGame().getTurn().getControllablesInTeam().forEach(controllable -> controllable.setHp(0.0f));
+            }
             nuked = true;
+            ((Market)Game.getGame().getPlaces()[0]).unlockItem(new AntiRadiationClothe(15,"防辐射服"));
         }
         else {
             System.out.println("啥也没发生");
         }
+    }
+
+    public boolean hasClothe(){
+        for(Item item : Game.getGame().getPlayer().getInventory().getItems()){
+            if(item instanceof AntiRadiationClothe radiationClothe){
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override

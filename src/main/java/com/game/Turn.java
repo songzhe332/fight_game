@@ -150,6 +150,9 @@ public class Turn {
                     item.use();
                     break;
                 }
+                else {
+                    System.out.println("该物品不可使用");
+                }
             }
         }
     }

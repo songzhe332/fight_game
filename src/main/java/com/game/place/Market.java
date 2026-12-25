@@ -17,6 +17,11 @@ public class Market extends Place{
         items.add(new Apple(5,"苹果"));
     }
 
+    public void unlockItem(Item item){
+        System.out.println("商店现在会卖" + item.getName());
+        items.add(item);
+    }
+
     @Override
     public void doAction() {
         Action action = this::showMarket;

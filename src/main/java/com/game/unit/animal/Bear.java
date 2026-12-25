@@ -1,9 +1,6 @@
 package com.game.unit.animal;
 
-import com.game.unit.Controllable;
-import com.game.unit.Skills;
-import com.game.unit.UnitImpl;
-import com.game.unit.Units;
+import com.game.unit.*;
 
 public class Bear extends Controllable {
     public Bear() {
