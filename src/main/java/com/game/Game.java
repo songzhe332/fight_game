@@ -1,5 +1,6 @@
 package com.game;
 
+import com.game.place.Forest;
 import com.game.place.Market;
 import com.game.place.MoneyTree;
 import com.game.place.Place;
@@ -20,7 +21,8 @@ public class Game {
     private Place currentPlace;
     private Place[] places = {
             new Market("超市"),
-            new MoneyTree("摇钱树")
+            new MoneyTree("摇钱树"),
+            new Forest("森林")
     };
     private Player player = new Player(new Inventory());
     private static Game game;
@@ -38,11 +40,21 @@ public class Game {
         inv.clearCountZeroItem();
     }
 
+    public void tickNuke(){
+        if(currentPlace instanceof Forest forest){
+            if(forest.isNuked()){
+                getTurn().getControllablesInTeam().forEach(controllable -> controllable.setHp(controllable.getHp() - 1.5f));
+                System.out.println("此处有辐射！");
+            }
+        }
+    }
+
     public void run(){
         isRunning = true;
         currentPlace = places[0];
         while(isRunning) {
             validateItem();
+            tickNuke();
             System.out.println("请选择操作，1 开始战斗、2 编辑编队、3 查看敌我信息、4 与场景交互、5 前往某处场景、6 更多、7 退出");
             try {
                 int input = Integer.parseInt(SCANNER.nextLine());
