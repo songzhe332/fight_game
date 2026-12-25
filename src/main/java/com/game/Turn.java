@@ -70,6 +70,7 @@ public class Turn {
                 if(!alReadyDied.contains(enemy)) {
                     diedEnemyCount++;
                     alReadyDied.add(enemy);
+                    enemy.setDied(true);
                 }
             }
         }
@@ -77,6 +78,7 @@ public class Turn {
             if(controllable.getHp() <= 0.0){
                 System.out.println(controllable.getName() + "已死亡");
                 controllable.setInTeam(false);
+                controllable.setDied(true);
             }
         }
         if(diedEnemyCount >= enemies.size()){
@@ -198,6 +200,7 @@ public class Turn {
 
     public void enemyMove(){
         for(Enemy enemy : enemies){
+            if(enemy.isDied()){continue;}
             if(!getControllablesInTeam().isEmpty()) {
                 ArrayList<Controllable> team = getControllablesInTeam();
                 enemy.attack(team.get(Constants.RANDOM.nextInt(0, team.size())));

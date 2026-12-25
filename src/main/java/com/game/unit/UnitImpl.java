@@ -5,6 +5,7 @@ public abstract class UnitImpl implements Unit{
     private float damage;
     private String name;
     private boolean isPlaceHolder;
+    private boolean isDied;
 
     public UnitImpl(){
         this(0.0f,0.0f,"");
@@ -49,5 +50,13 @@ public abstract class UnitImpl implements Unit{
 
     public float getDamage() {
         return damage;
+    }
+
+    public void setDied(boolean died) {
+        isDied = died;
+    }
+
+    public boolean isDied() {
+        return isDied;
     }
 }
