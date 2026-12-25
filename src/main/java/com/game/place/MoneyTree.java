@@ -29,7 +29,7 @@ public class MoneyTree extends Place{
                     System.out.println("摇出了5块钱");
                 }
                 else if(Constants.RANDOM.nextInt(1000) <= 1){
-                    Game.getGame().getPlayer().getInventory().getItems().add(new Shit(-5.0f,"屎"));
+                    Game.getGame().getPlayer().getInventory().addNewItem(new Shit(-5.0f,"屎"));
                     System.out.println("摇出了屎");
                 }
             }
