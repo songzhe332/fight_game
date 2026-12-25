@@ -201,6 +201,7 @@ public class Game {
         StringBuilder infoBuilder = new StringBuilder();
         infoBuilder.append("钱：")
                 .append(player.getMoney())
+                .append("\n")
                 .append("是否作弊：")
                 .append(player.isCheater() ? "是" : "否");
         System.out.println(infoBuilder);
