@@ -82,9 +82,14 @@ public class Game {
         turn.getControllables().addAll(controllables);
         System.out.println("请从中选择：" + controllableNames);
         String name = SCANNER.nextLine();
-        for(Controllable controllable : controllables){
+        for(Controllable controllable : turn.getControllables()){
             if(controllable.getName().equals(name)){
-                controllable.setInTeam(true);
+                if(!controllable.isInTeam()){
+                    controllable.setInTeam(true);
+                }
+                else {
+                    System.out.println("该角色已在场");
+                }
                 break;
             }
         }
