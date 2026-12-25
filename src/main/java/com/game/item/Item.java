@@ -6,6 +6,7 @@ public abstract class Item {
     private float price;
     private String name;
     private int count = 1;
+    private boolean canUse = true;
 
     public Item(float price,String name){
         this.price = price;
@@ -26,8 +27,12 @@ public abstract class Item {
     }
 
     public void use(){
+        if(!canUse){
+            return;
+        }
         if(getCount() <= 0){
             Game.getGame().getPlayer().getInventory().getItems().remove(this);
+            canUse = false;
         }
         else {
             setCount(getCount() - 1);
