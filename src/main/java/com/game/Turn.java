@@ -15,6 +15,7 @@ public class Turn {
     private boolean isControlling = true;
     private static final Scanner SCANNER = Constants.SCANNER;
     private int diedEnemyCount = 0;
+    private ArrayList<Enemy> alReadyDied = new ArrayList<>();
 
     public Turn(){
 
@@ -61,7 +62,10 @@ public class Turn {
     public void tickDeath(){
         for(Enemy enemy : enemies){
             if(enemy.getHp() <= 0){
-                diedEnemyCount ++;
+                if(!alReadyDied.contains(enemy)) {
+                    diedEnemyCount++;
+                    alReadyDied.add(enemy);
+                }
             }
         }
         if(diedEnemyCount >= enemies.size()){
