@@ -22,6 +22,7 @@ public class Forest extends Place{
     }
 
     public void nukeAttack(){
+        isInForest = true;
         while(isInForest){
             System.out.println("1 等待、2 离开");
             int input = Integer.parseInt(Constants.SCANNER.nextLine());
