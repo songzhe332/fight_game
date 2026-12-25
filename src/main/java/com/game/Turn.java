@@ -49,8 +49,13 @@ public class Turn {
                 enemyMove();
             }
         }
+        cleanup();
+    }
+
+    public void cleanup(){
         //战斗结束后清理敌方
         enemies.clear();
+        diedEnemyCount = 0;
     }
 
     public void tickDeath(){
