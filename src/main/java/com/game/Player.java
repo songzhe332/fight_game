@@ -5,6 +5,7 @@ import com.game.item.Item;
 public class Player {
     private float money;
     private Inventory inventory;
+    private boolean isCheater;
 
     public Player(Inventory inventory){
         this.inventory = inventory;
@@ -25,6 +26,14 @@ public class Player {
 
     public Inventory getInventory() {
         return inventory;
+    }
+
+    public void setCheater(boolean cheater) {
+        isCheater = cheater;
+    }
+
+    public boolean isCheater() {
+        return isCheater;
     }
 
     public void setMoney(float money) {

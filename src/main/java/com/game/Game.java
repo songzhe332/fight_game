@@ -167,11 +167,29 @@ public class Game {
 
     public void viewMore(){
         StringBuilder moreBuilder = new StringBuilder();
-        moreBuilder.append("1 查看玩家信息");
+        moreBuilder.append("1 查看玩家信息、2 作弊菜单");
         System.out.println(moreBuilder);
         int input = Integer.parseInt(SCANNER.nextLine());
         switch (input){
             case 1 -> showPlayerInfo();
+            case 2 -> showCheatMenu();
+        }
+    }
+
+    public void showCheatMenu(){
+        if(!player.isCheater()) {
+            System.out.println("真的要作弊吗？");
+            String input = SCANNER.nextLine();
+            if ("是".equals(input) || "对".equals(input)) {
+                player.setCheater(true);
+            }
+        }
+        else {
+            System.out.println("1 获取10000金币");
+            int input = Integer.parseInt(SCANNER.nextLine());
+            switch (input){
+                case 1 -> player.setMoney(player.getMoney() + 10000);
+            }
         }
     }
 
