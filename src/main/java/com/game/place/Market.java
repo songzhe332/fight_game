@@ -2,6 +2,7 @@ package com.game.place;
 
 import com.game.Constants;
 import com.game.Game;
+import com.game.Inventory;
 import com.game.Player;
 import com.game.item.Apple;
 import com.game.item.Item;
@@ -30,8 +31,42 @@ public class Market extends Place{
                 .append("以下是我们的商品：")
                 .append(items)
                 .append("\n")
-                .append("你想要啥：");
+                .append("1 购买、2 出售");
         System.out.println(marketBuilder);
+        int input = Integer.parseInt(Constants.SCANNER.nextLine());
+        switch (input){
+            case 1 -> doBuy();
+            case 2 -> doSell();
+        }
+    }
+
+    public void doSell(){
+        StringBuilder sellBuilder = new StringBuilder();
+        Player player = Game.getGame().getPlayer();
+        Inventory inventory = player.getInventory();
+        if(inventory.getItems().isEmpty()){
+            System.out.println("背包里没有物品");
+            return;
+        }
+        sellBuilder.append("你要卖啥")
+                .append(inventory.getItems())
+                .append("\n");
+        System.out.println(sellBuilder);
+        String thingToSell = Constants.SCANNER.nextLine();
+        for(Item item : inventory.getItems()){
+            if(item.getName().equals(thingToSell)){
+                item.setCount(item.getCount() - 1);
+                player.setMoney(player.getMoney() + item.getPrice());
+                System.out.println("已出售" + item.getName() + "拿到" + item.getPrice() + "元");
+                break;
+            }
+        }
+    }
+
+    public void doBuy(){
+        StringBuilder buyBuilder = new StringBuilder();
+        buyBuilder.append("你想要啥：");
+        System.out.println(buyBuilder);
         String what = Constants.SCANNER.nextLine();
         System.out.println("要多少：");
         try {
