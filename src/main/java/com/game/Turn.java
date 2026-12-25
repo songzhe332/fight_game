@@ -83,7 +83,7 @@ public class Turn {
                 controllable.setDied(true);
             }
         }
-        if(diedEnemyCount >= enemies.size()){
+        if(diedEnemyCount >= enemies.size() || enemies.isEmpty()){
             System.out.println("敌方单位均已死亡，战斗结束");
             isFighting = false;
         }
@@ -161,7 +161,7 @@ public class Turn {
         if(currentControllable != null){
             while(!needStop) {
                 if (enemies.isEmpty()) {
-                    System.out.println("当前没有地方单位");
+                    System.out.println("当前没有敌方单位");
                     return;
                 }
                 StringBuilder whoBuilder = new StringBuilder();
