@@ -36,7 +36,7 @@ public class Forest extends Place{
     public void waitForNuke(){
         if(Constants.RANDOM.nextInt(100) <= 5){
             System.out.println(getName() + "被核弹袭击了");
-            if(hasClothe()) {
+            if(!hasClothe()) {
                 Game.getGame().getTurn().getControllablesInTeam().forEach(controllable -> controllable.setHp(0.0f));
             }
             nuked = true;
@@ -49,7 +49,7 @@ public class Forest extends Place{
 
     public boolean hasClothe(){
         for(Item item : Game.getGame().getPlayer().getInventory().getItems()){
-            if(item instanceof AntiRadiationClothe radiationClothe){
+            if(item instanceof AntiRadiationClothe){
                 return true;
             }
         }
