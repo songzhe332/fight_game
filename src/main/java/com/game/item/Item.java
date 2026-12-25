@@ -22,7 +22,7 @@ public abstract class Item {
 
     @Override
     public String toString() {
-        return getName() + " -  ￥" + getPrice();
+        return getName() + " * " + getCount() + " -  ￥" + getPrice();
     }
 
     public void use(){
