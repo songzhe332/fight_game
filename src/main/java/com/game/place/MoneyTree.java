@@ -3,6 +3,7 @@ package com.game.place;
 import com.game.Constants;
 import com.game.Game;
 import com.game.Player;
+import com.game.item.Shit;
 
 public class MoneyTree extends Place{
     private boolean isMakeMoney;
@@ -26,6 +27,10 @@ public class MoneyTree extends Place{
                     Player player = Game.getGame().getPlayer();
                     player.setMoney(player.getMoney() + 5);
                     System.out.println("摇出了5块钱");
+                }
+                else if(Constants.RANDOM.nextInt(1000) <= 1){
+                    Game.getGame().getPlayer().getInventory().getItems().add(new Shit(-5.0f,"屎"));
+                    System.out.println("摇出了屎");
                 }
             }
             else {

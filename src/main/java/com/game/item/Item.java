@@ -33,6 +33,7 @@ public abstract class Item implements Cloneable{
         if(getCount() <= 0){
             Game.getGame().getPlayer().getInventory().getItems().remove(this);
             canUse = false;
+            return false;
         }
         else {
             setCount(getCount() - 1);
