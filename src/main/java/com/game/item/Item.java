@@ -31,7 +31,8 @@ public abstract class Item implements Cloneable{
             return false;
         }
         if(getCount() <= 0){
-            Game.getGame().getPlayer().getInventory().getItems().remove(this);
+            //当物品检测到自身数量归零，强制清除所有0数量物品
+            Game.getGame().getPlayer().getInventory().clearCountZeroItem();
             canUse = false;
             return false;
         }

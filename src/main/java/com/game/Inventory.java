@@ -25,4 +25,14 @@ public class Inventory {
             exist.setCount(exist.getCount() + 1);
         }
     }
+
+    public void clearCountZeroItem(){
+        ArrayList<Item> countZeros = new ArrayList<>();
+        for(Item item : items){
+            if(item.getCount() <= 0){
+                countZeros.add(item);
+            }
+        }
+        items.removeAll(countZeros);
+    }
 }
