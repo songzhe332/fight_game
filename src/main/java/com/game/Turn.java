@@ -62,6 +62,7 @@ public class Turn {
         //战斗结束后清理敌方
         enemies.clear();
         diedEnemyCount = 0;
+        alReadyDied.clear();
     }
 
     public void tickDeath(){
@@ -74,6 +75,7 @@ public class Turn {
                 }
             }
         }
+        enemies.removeAll(alReadyDied);
         for(Controllable controllable : getControllablesInTeam()){
             if(controllable.getHp() <= 0.0){
                 System.out.println(controllable.getName() + "已死亡");
