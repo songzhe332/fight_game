@@ -22,7 +22,7 @@ public class Game {
             new Market("超市"),
             new MoneyTree("摇钱树")
     };
-    private Player player = new Player();
+    private Player player = new Player(new Inventory());
     private static Game game;
     public static void main(String[] args) {
         Game game = new Game();
@@ -130,6 +130,10 @@ public class Game {
         else {
             System.out.println("请先前往一处地点");
         }
+    }
+
+    public Turn getTurn() {
+        return turn;
     }
 
     public void enterPlace(){

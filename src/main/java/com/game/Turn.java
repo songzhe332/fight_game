@@ -1,5 +1,6 @@
 package com.game;
 
+import com.game.item.Item;
 import com.game.unit.Controllable;
 import com.game.unit.Enemy;
 import com.game.unit.zombie.Zombie;
@@ -88,7 +89,7 @@ public class Turn {
         turnCount ++;
         if(isControlling) {
             try {
-                System.out.println("你要进行什么操作 1 攻击、2 防御、3 查看状态、4 逃跑");
+                System.out.println("你要进行什么操作 1 攻击、2 防御、3 查看状态、4 逃跑、5 背包");
                 int action = Integer.parseInt(SCANNER.nextLine());
                 switch (action) {
                     case 1 -> {
@@ -111,6 +112,7 @@ public class Turn {
                         isFighting = false;
                         return false;
                     }
+                    case 5 -> showInventory();
                     default -> {
                         Game.noImpl();
                         return false;
@@ -128,6 +130,26 @@ public class Turn {
             isFighting = false;
         }
         return true;
+    }
+
+    public void showInventory(){
+        StringBuilder inventoryBuilder = new StringBuilder();
+        inventoryBuilder.append("物品栏：")
+                .append(Game.getGame().getPlayer().getInventory().getItems())
+                .append("\n");
+        System.out.println(inventoryBuilder);
+        System.out.println("你想使用哪个");
+        String itemName = SCANNER.nextLine();
+        for(Item item : Game.getGame().getPlayer().getInventory().getItems()){
+            if(item.getName().equals(itemName)){
+                item.use();
+                break;
+            }
+        }
+    }
+
+    public Controllable getCurrentControllable() {
+        return currentControllable;
     }
 
     public void attack(){

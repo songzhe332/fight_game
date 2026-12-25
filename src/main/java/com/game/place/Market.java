@@ -33,7 +33,7 @@ public class Market extends Place{
         String what = Constants.SCANNER.nextLine();
         for(Item item : items){
             if(item.getName().equals(what)){
-                Game.getGame().getPlayer().buy(item.getPrice());
+                Game.getGame().getPlayer().buy(item);
                 break;
             }
         }

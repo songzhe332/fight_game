@@ -1,10 +1,24 @@
 package com.game;
 
+import com.game.item.Item;
+
 public class Player {
     private float money;
-    public void buy(float price){
-        if(money >= price) {
-            this.money -= price;
+    private Inventory inventory;
+
+    public Player(Inventory inventory){
+        this.inventory = inventory;
+    }
+    public void buy(Item item){
+        if(money >= item.getPrice()) {
+            this.money -= item.getPrice();
+            if(!inventory.getItems().contains(item)) {
+                inventory.getItems().add(item);
+            }
+            else {
+                Item exist = inventory.getItems().get(inventory.getItems().indexOf(item));
+                exist.setCount(exist.getCount() + 1);
+            }
         }
         else {
             System.out.println("没有足够的钱");
@@ -13,6 +27,10 @@ public class Player {
 
     public float getMoney() {
         return money;
+    }
+
+    public Inventory getInventory() {
+        return inventory;
     }
 
     public void setMoney(float money) {
