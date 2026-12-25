@@ -2,7 +2,7 @@ package com.game;
 
 import com.game.unit.Controllable;
 import com.game.unit.Enemy;
-import com.game.unit.Zombie;
+import com.game.unit.zombie.Zombie;
 
 import java.util.*;
 
