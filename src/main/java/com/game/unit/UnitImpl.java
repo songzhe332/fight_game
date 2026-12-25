@@ -46,4 +46,8 @@ public abstract class UnitImpl implements Unit{
     public void setPlaceHolder(boolean placeHolder) {
         isPlaceHolder = placeHolder;
     }
+
+    public float getDamage() {
+        return damage;
+    }
 }

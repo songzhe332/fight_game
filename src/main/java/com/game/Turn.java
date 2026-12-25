@@ -30,15 +30,18 @@ public class Turn {
         }
         Zombie placeHolder = new Zombie();
         placeHolder.setPlaceHolder(true);
-        for(int i = 0; i < enemyCount;i ++){
-            if(Constants.RANDOM.nextInt(100) <= 30){
+        int actualCount = 0;
+        for(int i = 1; i <= enemyCount;i ++){
+            if(Constants.RANDOM.nextInt(100) <= 75){
                 enemies.add(new Zombie());
+                actualCount ++;
             }
         }
         if(enemies.isEmpty()){
             enemies.add(placeHolder);
+            actualCount ++;
         }
-        System.out.println("生成了" + enemyCount + "个敌方单位，目前敌方单位表" + enemies);
+        System.out.println("生成了" + actualCount + "个敌方单位，目前敌方单位表" + enemies);
         isFighting = true;
         while(isFighting){
             tickDeath();
@@ -46,6 +49,8 @@ public class Turn {
                 enemyMove();
             }
         }
+        //战斗结束后清理敌方
+        enemies.clear();
     }
 
     public void tickDeath(){
@@ -64,12 +69,22 @@ public class Turn {
         turnCount ++;
         if(isControlling) {
             try {
-                System.out.println("你要进行什么操作 1 攻击、2 防御、3 逃跑");
+                System.out.println("你要进行什么操作 1 攻击、2 防御、3 查看状态、4 逃跑");
                 int action = Integer.parseInt(SCANNER.nextLine());
                 switch (action) {
                     case 1 -> attack();
-                    case 3 -> isFighting = false;
-                    default -> Game.noImpl();
+                    case 3 -> {
+                        viewStatus();
+                        return false;
+                    }
+                    case 4 -> {
+                        isFighting = false;
+                        return false;
+                    }
+                    default -> {
+                        Game.noImpl();
+                        return false;
+                    }
                 }
             }
             catch (NumberFormatException e){
@@ -99,7 +114,7 @@ public class Turn {
                     targets.put(enemy.getName(), enemies.indexOf(enemy));
                 }
                 whoBuilder.append("你要攻击谁")
-                        .append(targets);
+                        .append(targets.keySet());
                 System.out.println(whoBuilder);
                 String which = SCANNER.nextLine();
                 try {
@@ -141,5 +156,41 @@ public class Turn {
 
     public ArrayList<Controllable> getControllables() {
         return controllables;
+    }
+
+    //显示双方状态
+    public void viewStatus(){
+        StringBuilder statusBuilder = new StringBuilder();
+        statusBuilder.append("我方：")
+                .append("\n");
+        for(Controllable controllable : getControllablesInTeam()){
+            statusBuilder.append("名字：")
+                    .append(controllable.getName())
+                    .append("\t")
+                    .append("血量： ")
+                    .append(controllable.getHp())
+                    .append("\t")
+                    .append("攻击力：")
+                    .append(controllable.getDamage());
+        }
+        statusBuilder.append("\n")
+                .append("敌方：")
+                .append("\n");
+        for(Enemy enemy : getEnemies()){
+            statusBuilder.append("名字：")
+                    .append(enemy.getName())
+                    .append("\t")
+                    .append("血量： ")
+                    .append(enemy.getHp())
+                    .append("\t")
+                    .append("攻击力：")
+                    .append(enemy.getDamage());
+        }
+
+        System.out.println(statusBuilder);
+    }
+
+    public ArrayList<Enemy> getEnemies() {
+        return enemies;
     }
 }
