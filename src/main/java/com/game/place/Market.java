@@ -31,11 +31,20 @@ public class Market extends Place{
                 .append("你想要啥：");
         System.out.println(marketBuilder);
         String what = Constants.SCANNER.nextLine();
-        for(Item item : items){
-            if(item.getName().equals(what)){
-                Game.getGame().getPlayer().buy(item);
-                break;
+        System.out.println("要多少：");
+        try {
+            int howMany = Integer.parseInt(Constants.SCANNER.nextLine());
+            for (Item item : items) {
+                if (item.getName().equals(what)) {
+                    for (int i = 1; i <= howMany; i++) {
+                        Game.getGame().getPlayer().buy(item);
+                    }
+                    break;
+                }
             }
+        }
+        catch (NumberFormatException e) {
+            System.out.println("请输入数字！");
         }
     }
 }

@@ -12,18 +12,7 @@ public class Player {
     public void buy(Item item) {
         if(money >= item.getPrice()) {
             this.money -= item.getPrice();
-            if(!inventory.getItems().contains(item)) {
-                try {
-                    //clone防止货架商品状态随玩家操作改变
-                    inventory.getItems().add((Item) item.clone());
-                } catch (CloneNotSupportedException e) {
-                    System.out.println("购买失败！");
-                }
-            }
-            else {
-                Item exist = inventory.getItems().get(inventory.getItems().indexOf(item));
-                exist.setCount(exist.getCount() + 1);
-            }
+            inventory.addNewItem(item);
         }
         else {
             System.out.println("没有足够的钱");
