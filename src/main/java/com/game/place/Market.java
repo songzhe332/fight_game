@@ -18,8 +18,10 @@ public class Market extends Place{
     }
 
     public void unlockItem(Item item){
-        System.out.println("商店现在会卖" + item.getName());
-        items.add(item);
+        if(!items.contains(item)) {
+            System.out.println("商店现在会卖" + item.getName());
+            items.add(item);
+        }
     }
 
     @Override
