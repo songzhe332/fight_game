@@ -53,4 +53,16 @@ public abstract class Item implements Cloneable{
     public Object clone() throws CloneNotSupportedException {
         return super.clone();
     }
+
+    public boolean isCanUse() {
+        return canUse;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if(obj instanceof Item item) {
+            return name.equals(item.name);
+        }
+        return false;
+    }
 }

@@ -146,8 +146,10 @@ public class Turn {
         String itemName = SCANNER.nextLine();
         for(Item item : Game.getGame().getPlayer().getInventory().getItems()){
             if(item.getName().equals(itemName)){
-                item.use();
-                break;
+                if(item.isCanUse()) {
+                    item.use();
+                    break;
+                }
             }
         }
     }
