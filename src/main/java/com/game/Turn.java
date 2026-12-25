@@ -120,7 +120,22 @@ public class Turn {
                 StringBuilder whoBuilder = new StringBuilder();
                 HashMap<String, Integer> targets = new HashMap<>();
                 for (Enemy enemy : enemies) {
-                    targets.put(enemy.getName(), enemies.indexOf(enemy));
+                    String name = enemy.getName();
+                    if(!targets.containsKey(name)) {
+                        targets.put(enemy.getName(), enemies.indexOf(enemy));
+                    }
+                    else {
+                        try {
+                            System.out.println("存在具有相同名称的敌方单位，你要选第几个：");
+                            int index = Integer.parseInt(SCANNER.nextLine());
+                            Enemy target = enemies.get(index - 1);
+                            currentControllable.attack(target);
+                            return;
+                        } catch (IndexOutOfBoundsException e) {
+                            System.out.println("没有那么多敌方单位");
+                            return;
+                        }
+                    }
                 }
                 whoBuilder.append("你要攻击谁")
                         .append(targets.keySet());
