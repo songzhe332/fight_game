@@ -45,6 +45,10 @@ public class Turn {
         System.out.println("生成了" + actualCount + "个敌方单位，目前敌方单位表" + enemies);
         isFighting = true;
         while(isFighting){
+            if(getControllablesInTeam().isEmpty()){
+                System.out.println("全队阵亡！");
+                isFighting = false;
+            }
             tickDeath();
             if(tickTurn()) {
                 enemyMove();
@@ -68,6 +72,12 @@ public class Turn {
                 }
             }
         }
+        for(Controllable controllable : getControllablesInTeam()){
+            if(controllable.getHp() <= 0.0){
+                System.out.println(controllable.getName() + "已死亡");
+                controllable.setInTeam(false);
+            }
+        }
         if(diedEnemyCount >= enemies.size()){
             System.out.println("敌方单位均已死亡，战斗结束");
             isFighting = false;
@@ -85,11 +95,12 @@ public class Turn {
                         attack();
                         Controllable current = currentControllable;
                         int index = getControllablesInTeam().indexOf(current);
-                        if(index < getControllablesInTeam().size() - 1) {
-                            setCurrentControllable(getControllablesInTeam().get(index + 1));
-                        }
-                        else {
-                            setCurrentControllable(getControllablesInTeam().get(0));
+                        if(!getControllablesInTeam().isEmpty()) {
+                            if (index < getControllablesInTeam().size() - 1) {
+                                setCurrentControllable(getControllablesInTeam().get(index + 1));
+                            } else {
+                                setCurrentControllable(getControllablesInTeam().get(0));
+                            }
                         }
                     }
                     case 3 -> {
@@ -165,8 +176,10 @@ public class Turn {
 
     public void enemyMove(){
         for(Enemy enemy : enemies){
-            ArrayList<Controllable> team = getControllablesInTeam();
-            enemy.attack(team.get(Constants.RANDOM.nextInt(0,team.size())));
+            if(!getControllablesInTeam().isEmpty()) {
+                ArrayList<Controllable> team = getControllablesInTeam();
+                enemy.attack(team.get(Constants.RANDOM.nextInt(0, team.size())));
+            }
         }
     }
 
