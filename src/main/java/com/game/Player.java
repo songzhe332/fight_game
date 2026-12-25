@@ -9,11 +9,15 @@ public class Player {
     public Player(Inventory inventory){
         this.inventory = inventory;
     }
-    public void buy(Item item){
+    public void buy(Item item) {
         if(money >= item.getPrice()) {
             this.money -= item.getPrice();
             if(!inventory.getItems().contains(item)) {
-                inventory.getItems().add(item);
+                try {
+                    inventory.getItems().add((Item) item.clone());
+                } catch (CloneNotSupportedException e) {
+                    System.out.println("购买失败！");
+                }
             }
             else {
                 Item exist = inventory.getItems().get(inventory.getItems().indexOf(item));

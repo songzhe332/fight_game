@@ -2,7 +2,7 @@ package com.game.item;
 
 import com.game.Game;
 
-public abstract class Item {
+public abstract class Item implements Cloneable{
     private float price;
     private String name;
     private int count = 1;
@@ -45,5 +45,10 @@ public abstract class Item {
 
     public int getCount() {
         return count;
+    }
+
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone();
     }
 }
