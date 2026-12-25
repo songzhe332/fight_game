@@ -5,7 +5,7 @@ import com.game.Game;
 public abstract class Item {
     private float price;
     private String name;
-    private int count;
+    private int count = 1;
 
     public Item(float price,String name){
         this.price = price;
