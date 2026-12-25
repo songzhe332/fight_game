@@ -10,9 +10,12 @@ public class Apple extends Item{
     }
 
     @Override
-    public void use() {
-        super.use();
-        Controllable current = Game.getGame().getTurn().getCurrentControllable();
-        current.setHp(current.getHp() + HEALTH_RESUME);
+    public boolean use() {
+        if(super.use()) {
+            Controllable current = Game.getGame().getTurn().getCurrentControllable();
+            current.setHp(current.getHp() + HEALTH_RESUME);
+            return true;
+        }
+        return false;
     }
 }

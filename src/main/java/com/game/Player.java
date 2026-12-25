@@ -14,6 +14,7 @@ public class Player {
             this.money -= item.getPrice();
             if(!inventory.getItems().contains(item)) {
                 try {
+                    //clone防止货架商品状态随玩家操作改变
                     inventory.getItems().add((Item) item.clone());
                 } catch (CloneNotSupportedException e) {
                     System.out.println("购买失败！");

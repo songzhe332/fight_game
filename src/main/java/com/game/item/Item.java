@@ -26,9 +26,9 @@ public abstract class Item implements Cloneable{
         return getName() + " * " + getCount() + " -  ￥" + getPrice();
     }
 
-    public void use(){
+    public boolean use(){
         if(!canUse){
-            return;
+            return false;
         }
         if(getCount() <= 0){
             Game.getGame().getPlayer().getInventory().getItems().remove(this);
@@ -37,6 +37,7 @@ public abstract class Item implements Cloneable{
         else {
             setCount(getCount() - 1);
         }
+        return true;
     }
 
     public void setCount(int count) {
