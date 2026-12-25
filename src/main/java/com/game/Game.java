@@ -33,10 +33,16 @@ public class Game {
         game = this;
     }
 
+    public void validateItem(){
+        Inventory inv = Game.getGame().getPlayer().getInventory();
+        inv.clearCountZeroItem();
+    }
+
     public void run(){
         isRunning = true;
         currentPlace = places[0];
         while(isRunning) {
+            validateItem();
             System.out.println("请选择操作，1 开始战斗、2 编辑编队、3 查看敌我信息、4 与场景交互、5 前往某处场景、6 更多、7 退出");
             try {
                 int input = Integer.parseInt(SCANNER.nextLine());

@@ -51,17 +51,11 @@ public class Turn {
                 isFighting = false;
             }
             tickDeath();
-            tickItem();
             if(tickTurn()) {
                 enemyMove();
             }
         }
         cleanup();
-    }
-
-    public void tickItem(){
-        Inventory inv = Game.getGame().getPlayer().getInventory();
-        inv.clearCountZeroItem();
     }
 
     public void cleanup(){
