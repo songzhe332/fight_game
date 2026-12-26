@@ -1,9 +1,6 @@
 package com.game;
 
-import com.game.place.Forest;
-import com.game.place.Market;
-import com.game.place.MoneyTree;
-import com.game.place.Place;
+import com.game.place.*;
 import com.game.unit.*;
 import com.game.unit.zombie.Zombie;
 
@@ -21,7 +18,8 @@ public class Game {
     private Place[] places = {
             new Market("超市"),
             new MoneyTree("摇钱树"),
-            new Forest("森林")
+            new Forest("森林"),
+            new Village("村庄")
     };
     private Player player = new Player(new Inventory());
     private static Game game;
