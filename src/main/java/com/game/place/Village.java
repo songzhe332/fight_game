@@ -30,6 +30,13 @@ public class Village extends Place{
                 .findAny()
                 .orElseGet(() -> new Villager("jack"));
         System.out.println("你看到一个村庄眼前有一只村民");
+        if(Constants.RANDOM.nextInt(10) <= 1){
+            System.out.println(seen.getName() + "被僵尸袭击了");
+            Game.getGame().getTurn().start(1);
+            System.out.println("你解决了僵尸，他非常感激");
+            setSin(getSin() - 100);
+            return;
+        }
         System.out.println("1 你是谁？、2 打劫");
         StringBuilder villagerBuilder = new StringBuilder();
         int input = Integer.parseInt(Constants.SCANNER.nextLine());
