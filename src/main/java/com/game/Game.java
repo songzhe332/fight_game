@@ -83,7 +83,7 @@ public class Game {
         System.out.println("输入非法，请重新输入！");
     }
 
-    public void editTeam(){
+    public void removeWhenFullTeam(){
         if(turn.getControllablesInTeam().size() >= 4){
             System.out.println("队伍已达上限，请从中移除一个角色" + turn.getControllablesInTeam());
             String needRemove = SCANNER.nextLine();
@@ -94,6 +94,10 @@ public class Game {
             }
             System.out.println("清理完毕，请继续角色加入");
         }
+    }
+
+    public void editTeam(){
+        removeWhenFullTeam();
         ArrayList<String> controllableNames = new ArrayList<>();
         ArrayList<Class<? extends Unit>> controllableTypes = new ArrayList<>();
         for(Units unit : Units.values()){

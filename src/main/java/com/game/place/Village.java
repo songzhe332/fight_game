@@ -33,19 +33,22 @@ public class Village extends Place{
         StringBuilder villagerBuilder = new StringBuilder();
         int input = Integer.parseInt(Constants.SCANNER.nextLine());
         Player player = Game.getGame().getPlayer();
+        Turn turn = Game.getGame().getTurn();
         switch (input){
             case 1 -> {
-                if(seen.getTalkCount() >= 5){
+                if(seen.getTalkCount() >= 5 && !turn.getControllables().contains(seen)){
                     if(player.isCheater()){
                         villagerBuilder.append("你是作弊者，不要再过来了");
                         System.out.println(villagerBuilder);
                         break;
                     }
                     villagerBuilder.append("都见过这么多次了，就让我来助力你吧！");
-                    Turn turn = Game.getGame().getTurn();
-                    turn.getControllablesInTeam().add(seen);
-                    turn.setCurrentControllable(seen);
-
+                    turn.getControllables().add(seen);
+                    Game.getGame().removeWhenFullTeam();
+                    seen.setInTeam(true);
+                    if(turn.getControllablesInTeam().isEmpty()) {
+                        turn.setCurrentControllable(seen);
+                    }
                     System.out.println(seen.getName() + "加入了队伍");
                 }
                 else {
