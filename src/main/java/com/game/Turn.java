@@ -183,7 +183,7 @@ public class Turn {
                         int index = Integer.parseInt(SCANNER.nextLine());
                         UnitImpl target = isHealer ? getControllablesInTeam().get(index - 1) : enemies.get(index - 1);
                         if (isHealer) {
-                            ((Healer) currentControllable).heal(target);
+                            ((Healer) currentControllable).heal(currentControllable,target);
                         } else {
                             currentControllable.attack(target);
                         }
@@ -204,7 +204,7 @@ public class Turn {
             try {
                 if (isHealer) {
                     Controllable controllable = getControllablesInTeam().get(targets.get(which));
-                    ((Healer) currentControllable).heal(controllable);
+                    ((Healer) currentControllable).heal(currentControllable,controllable);
                 } else {
                     Enemy target = enemies.get(targets.get(which));
                     currentControllable.attack(target);
