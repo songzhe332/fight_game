@@ -1,6 +1,7 @@
 package com.game.unit.animal;
 
 import com.game.unit.Controllable;
+import com.game.unit.Skills;
 import com.game.unit.UnitImpl;
 import com.game.unit.Units;
 
@@ -18,7 +19,7 @@ public class Tiger extends Controllable {
 
     @Override
     public void attack(UnitImpl target) {
-        super.attack(target);
+        Skills.bleedBase(this,target);
         if(bleedingUnits.containsKey(target)) {
             if (bleedingUnits.get(target) > 0) {
                 target.setBleeding(false);

@@ -14,4 +14,9 @@ public class Skills {
     public static void attack(UnitImpl target, float damage){
         target.setHp(target.getHp() - damage);
     }
+
+    public static void bleedBase(UnitImpl attacker,UnitImpl target){
+        attack(target,attacker.getDamage() * 2.5f);
+        System.out.println(attacker.getName() + "狠狠的撕咬了" + target.getName());
+    }
 }
