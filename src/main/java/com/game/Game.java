@@ -204,6 +204,14 @@ public class Game {
         }
     }
 
+    public void makeSin(int sin,boolean override){
+        for(Place place : places){
+            if(place instanceof Village village){
+                village.setSin(override ? sin : village.getSin() + sin);
+            }
+        }
+    }
+
     public void showCheatMenu(){
         if(!player.isCheater()) {
             System.out.println("真的要作弊吗？");
@@ -211,6 +219,7 @@ public class Game {
             if ("是".equals(input) || "对".equals(input)) {
                 player.setCheater(true);
                 System.out.println("已开启作弊");
+                makeSin(100,true);
             }
             else {
                 System.out.println("未开启作弊");

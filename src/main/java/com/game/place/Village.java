@@ -11,6 +11,7 @@ import java.util.ArrayList;
 
 public class Village extends Place{
     private final ArrayList<Villager> villagers = new ArrayList<>();
+    private int sin;
     public Village(String name) {
         super(name);
         //默认村民
@@ -42,14 +43,30 @@ public class Village extends Place{
                         System.out.println(villagerBuilder);
                         break;
                     }
-                    villagerBuilder.append("都见过这么多次了，就让我来助力你吧！");
-                    turn.getControllables().add(seen);
-                    Game.getGame().removeWhenFullTeam();
-                    seen.setInTeam(true);
-                    if(turn.getControllablesInTeam().isEmpty()) {
-                        turn.setCurrentControllable(seen);
+                    if(sin <= 6 ) {
+                        villagerBuilder.append("都见过这么多次了，就让我来助力你吧！");
+                        turn.getControllables().add(seen);
+                        Game.getGame().removeWhenFullTeam();
+                        seen.setInTeam(true);
+                        if (turn.getControllablesInTeam().isEmpty()) {
+                            turn.setCurrentControllable(seen);
+                        }
+                        System.out.println(seen.getName() + "加入了队伍");
                     }
-                    System.out.println(seen.getName() + "加入了队伍");
+                    else if(sin <= 80){
+                        System.out.println("是你！");
+                        System.out.println("他快速的跑离了你");
+                    }
+                    else {
+                        System.out.print("、3 杀死他");
+                        int killInput = Integer.parseInt(Constants.SCANNER.nextLine());
+                        if(killInput == 3){
+                            seen.setHp(0.0f);
+                            Apple apple = new Apple(5.0f,"苹果");
+                            player.getInventory().addNewItem(apple);
+                            System.out.println("你讲他杀死了，他掉落了" + apple.getName());
+                        }
+                    }
                 }
                 else {
                     villagerBuilder.append("我是")
@@ -86,5 +103,13 @@ public class Village extends Place{
                 seen.setAlReadyRob(true);
             }
         }
+    }
+
+    public void setSin(int sin) {
+        this.sin = sin;
+    }
+
+    public int getSin() {
+        return sin;
     }
 }

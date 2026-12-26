@@ -41,6 +41,7 @@ public class Forest extends Place{
             }
             nuked = true;
             ((Market)Game.getGame().getPlaces()[0]).unlockItem(new AntiRadiationClothe(15,"防辐射服"));
+            Game.getGame().makeSin(5,false);
         }
         else {
             System.out.println("啥也没发生");
