@@ -98,8 +98,10 @@ public class Game {
         ArrayList<Class<? extends Unit>> controllableTypes = new ArrayList<>();
         for(Units unit : Units.values()){
             if(Controllable.class.isAssignableFrom(unit.getType())) {
-                controllableNames.add(unit.getName());
-                controllableTypes.add(unit.getType());
+                if(unit.isCanEdit()) {
+                    controllableNames.add(unit.getName());
+                    controllableTypes.add(unit.getType());
+                }
             }
         }
         ArrayList<Controllable> controllables = new ArrayList<>();

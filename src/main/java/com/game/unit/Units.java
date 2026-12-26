@@ -2,19 +2,27 @@ package com.game.unit;
 
 import com.game.unit.animal.Bear;
 import com.game.unit.animal.Rabbit;
+import com.game.unit.villager.Villager;
 
 public enum Units {
-    RABBIT(Rabbit.class,"兔子"),
-    BEAR(Bear.class,"熊");
+    RABBIT(Rabbit.class,"兔子",true),
+    BEAR(Bear.class,"熊",true),
+    VILLAGER(Villager.class,"村民",false);
     final Class<? extends Unit> type;
     final String name;
-    Units(Class<? extends Unit> type,String name){
+    final boolean canEdit;
+    Units(Class<? extends Unit> type,String name,boolean canEdit){
         this.type = type;
         this.name = name;
+        this.canEdit = canEdit;
     }
 
     public String getName() {
         return name;
+    }
+
+    public boolean isCanEdit() {
+        return canEdit;
     }
 
     public Class<? extends Unit> getType() {

@@ -3,13 +3,14 @@ package com.game.place;
 import com.game.Constants;
 import com.game.Game;
 import com.game.Player;
+import com.game.Turn;
 import com.game.item.Apple;
-import com.game.unit.Villager;
+import com.game.unit.villager.Villager;
 
 import java.util.ArrayList;
 
 public class Village extends Place{
-    private ArrayList<Villager> villagers = new ArrayList<>();
+    private final ArrayList<Villager> villagers = new ArrayList<>();
     public Village(String name) {
         super(name);
         //默认村民
@@ -34,17 +35,37 @@ public class Village extends Place{
         Player player = Game.getGame().getPlayer();
         switch (input){
             case 1 -> {
-                villagerBuilder.append("我是")
-                        .append(seen.getName())
-                        .append("。")
-                        .append("我记得你，你是")
-                        .append(player.isCheater() ? "臭名昭著" : "声名远扬")
-                        .append("的")
-                        .append(player.isCheater() ? "作弊者" : "冒险者")
-                        .append("！");
+                if(seen.getTalkCount() >= 5){
+                    if(player.isCheater()){
+                        villagerBuilder.append("你是作弊者，不要再过来了");
+                        System.out.println(villagerBuilder);
+                        break;
+                    }
+                    villagerBuilder.append("都见过这么多次了，就让我来助力你吧！");
+                    Turn turn = Game.getGame().getTurn();
+                    turn.getControllablesInTeam().add(seen);
+                    turn.setCurrentControllable(seen);
+
+                    System.out.println(seen.getName() + "加入了队伍");
+                }
+                else {
+                    villagerBuilder.append("我是")
+                            .append(seen.getName())
+                            .append("。")
+                            .append("我记得你，你是")
+                            .append(player.isCheater() ? "臭名昭著" : "声名远扬")
+                            .append("的")
+                            .append(player.isCheater() ? "作弊者" : "冒险者")
+                            .append("！");
+                }
                 System.out.println(villagerBuilder);
+                seen.setTalkCount(seen.getTalkCount() + 1);
             }
             case 2 -> {
+                if(seen.isAlReadyRob()){
+                    System.out.println("你已经打劫过" + seen.getName() + "一次了，他加强了警戒，打劫失败");
+                    break;
+                }
                 if(!player.isCheater()){
                     System.out.println("你的良心不允许你这样做");
                     break;
@@ -59,6 +80,7 @@ public class Village extends Place{
                 for(int i = 1;i <= 20;i ++) {
                     player.getInventory().addNewItem(apple);
                 }
+                seen.setAlReadyRob(true);
             }
         }
     }
