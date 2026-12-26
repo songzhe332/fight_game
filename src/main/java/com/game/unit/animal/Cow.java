@@ -6,7 +6,7 @@ import com.game.unit.UnitImpl;
 import com.game.unit.Units;
 
 public class Cow extends Controllable implements Healer {
-    private int healCount;
+    private int cooldown = 0;
     public Cow() {
         super(110.0f, 0.0f, Units.COW.getName());
     }
@@ -18,12 +18,14 @@ public class Cow extends Controllable implements Healer {
 
     @Override
     public void heal(UnitImpl healer,UnitImpl target) {
-        if(healCount % 2 == 0) {
+        if(cooldown == 0) {
+            Healer.super.heal(healer,target);
             target.setHp(target.getHp() + 5);
-            healCount++;
+            cooldown = 3;
         }
         else {
-            System.out.println("治疗处于冷却中");
+            System.out.println("治疗处于冷却中，还需" + cooldown + "回合才可治疗");
+            cooldown--;
         }
     }
 }
