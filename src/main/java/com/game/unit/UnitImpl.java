@@ -6,6 +6,7 @@ public abstract class UnitImpl implements Unit{
     private String name;
     private boolean isPlaceHolder;
     private boolean isDied;
+    private boolean bleeding;
 
     public UnitImpl(){
         this(0.0f,0.0f,"");
@@ -58,5 +59,13 @@ public abstract class UnitImpl implements Unit{
 
     public boolean isDied() {
         return isDied;
+    }
+
+    public void setBleeding(boolean bleeding) {
+        this.bleeding = bleeding;
+    }
+
+    public boolean isBleeding() {
+        return bleeding;
     }
 }

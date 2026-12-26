@@ -3,13 +3,15 @@ package com.game.unit;
 import com.game.unit.animal.Bear;
 import com.game.unit.animal.Cow;
 import com.game.unit.animal.Rabbit;
+import com.game.unit.animal.Tiger;
 import com.game.unit.villager.Villager;
 
 public enum Units {
     RABBIT(Rabbit.class,"兔子",true),
     BEAR(Bear.class,"熊",true),
     VILLAGER(Villager.class,"村民",false),
-    COW(Cow.class,"奶牛",true);
+    COW(Cow.class,"奶牛",true),
+    TIGER(Tiger.class,"老虎",true);
     final Class<? extends Unit> type;
     final String name;
     final boolean canEdit;

@@ -55,9 +55,19 @@ public class Turn {
             tickDeath();
             if(tickTurn()) {
                 enemyMove();
+                tickBleeding();
             }
         }
         cleanup();
+    }
+
+    public void tickBleeding() {
+        for(Enemy enemy : enemies){
+            if(enemy.isBleeding()){
+                System.out.println(enemy.getName() + "流血了");
+                enemy.setHp(enemy.getHp() - 1);
+            }
+        }
     }
 
     public void cleanup(){
