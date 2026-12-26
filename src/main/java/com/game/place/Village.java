@@ -58,13 +58,13 @@ public class Village extends Place{
                         System.out.println("他快速的跑离了你");
                     }
                     else {
-                        System.out.print("、3 杀死他");
+                        System.out.println("、3 杀死他");
                         int killInput = Integer.parseInt(Constants.SCANNER.nextLine());
                         if(killInput == 3){
                             seen.setHp(0.0f);
                             Apple apple = new Apple(5.0f,"苹果");
                             player.getInventory().addNewItem(apple);
-                            System.out.println("你讲他杀死了，他掉落了" + apple.getName());
+                            System.out.println("你将他杀死了，他掉落了" + apple.getName());
                         }
                     }
                 }

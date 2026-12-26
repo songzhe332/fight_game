@@ -204,12 +204,18 @@ public class Game {
         }
     }
 
-    public void makeSin(int sin,boolean override){
+    public Place getPlace(Class<?> clazz){
         for(Place place : places){
-            if(place instanceof Village village){
-                village.setSin(override ? sin : village.getSin() + sin);
+            if(clazz.isAssignableFrom(place.getClass())){
+                return place;
             }
         }
+        return null;
+    }
+
+    public void makeSin(int sin,boolean override){
+        Village village = (Village) getPlace(Village.class);
+        village.setSin(override ? sin : village.getSin() + sin);
     }
 
     public void showCheatMenu(){
@@ -226,10 +232,12 @@ public class Game {
             }
         }
         else {
-            System.out.println("1 获取10000金币");
+            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊");
             int input = Integer.parseInt(SCANNER.nextLine());
             switch (input){
                 case 1 -> player.setMoney(player.getMoney() + 10000);
+                case 2 -> makeSin(100,false);
+                case 3 -> player.setCheater(false);
             }
         }
     }
@@ -240,7 +248,10 @@ public class Game {
                 .append(player.getMoney())
                 .append("\n")
                 .append("是否作弊：")
-                .append(player.isCheater() ? "是" : "否");
+                .append(player.isCheater() ? "是" : "否")
+                .append("\n")
+                .append("罪恶值：")
+                .append(((Village)getPlace(Village.class)).getSin());
         System.out.println(infoBuilder);
     }
 }

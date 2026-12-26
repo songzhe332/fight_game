@@ -40,7 +40,7 @@ public class Forest extends Place{
                 Game.getGame().getTurn().getControllablesInTeam().forEach(controllable -> controllable.setHp(0.0f));
             }
             nuked = true;
-            ((Market)Game.getGame().getPlaces()[0]).unlockItem(new AntiRadiationClothe(15,"防辐射服"));
+            ((Market)Game.getGame().getPlace(Market.class)).unlockItem(new AntiRadiationClothe(15,"防辐射服"));
             Game.getGame().makeSin(5,false);
         }
         else {
