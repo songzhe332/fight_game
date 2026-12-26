@@ -232,12 +232,17 @@ public class Game {
             }
         }
         else {
-            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊");
+            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战");
             int input = Integer.parseInt(SCANNER.nextLine());
             switch (input){
                 case 1 -> player.setMoney(player.getMoney() + 10000);
                 case 2 -> makeSin(100,false);
                 case 3 -> player.setCheater(false);
+                case 4 -> {
+                    System.out.println("你想打几只僵尸：");
+                    int zombieCount = Integer.parseInt(SCANNER.nextLine());
+                    turn.start(zombieCount);
+                }
             }
         }
     }
