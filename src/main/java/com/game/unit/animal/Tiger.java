@@ -7,9 +7,13 @@ import com.game.unit.Units;
 import java.util.HashMap;
 
 public class Tiger extends Controllable {
-    private HashMap<UnitImpl,Integer> bleedingUnits = new HashMap<>();
+    private final HashMap<UnitImpl,Integer> bleedingUnits = new HashMap<>();
     public Tiger() {
         super(150.0f, 15.0f, Units.TIGER.getName());
+    }
+
+    public HashMap<UnitImpl, Integer> getBleedingUnits() {
+        return bleedingUnits;
     }
 
     @Override

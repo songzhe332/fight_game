@@ -5,6 +5,7 @@ import com.game.unit.Controllable;
 import com.game.unit.Enemy;
 import com.game.unit.Healer;
 import com.game.unit.UnitImpl;
+import com.game.unit.animal.Tiger;
 import com.game.unit.zombie.Zombie;
 
 import java.util.*;
@@ -62,6 +63,19 @@ public class Turn {
     }
 
     public void tickBleeding() {
+        for(Controllable controllable : getControllablesInTeam()){
+            if (controllable instanceof Tiger tiger){
+                Map<UnitImpl,Integer> needClear = new HashMap<>();
+                tiger.getBleedingUnits().forEach(((unit, bleedTurn) -> {
+                    if(bleedTurn == 0){
+                        needClear.put(unit,bleedTurn);
+                    }
+                }));
+                needClear.forEach((unit, bleedTurn) -> {
+                    tiger.getBleedingUnits().remove(unit,bleedTurn);
+                });
+            }
+        }
         for(Enemy enemy : enemies){
             if(enemy.isBleeding()){
                 System.out.println(enemy.getName() + "流血了");
