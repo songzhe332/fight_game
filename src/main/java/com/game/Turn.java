@@ -3,6 +3,8 @@ package com.game;
 import com.game.item.Item;
 import com.game.unit.Controllable;
 import com.game.unit.Enemy;
+import com.game.unit.Healer;
+import com.game.unit.UnitImpl;
 import com.game.unit.zombie.Zombie;
 
 import java.util.*;
@@ -93,7 +95,7 @@ public class Turn {
         turnCount ++;
         if(isControlling) {
             try {
-                System.out.println("你要进行什么操作 1 攻击、2 防御、3 查看状态、4 逃跑、5 背包");
+                System.out.println("你要进行什么操作 1 " + (currentControllable instanceof Healer ? "治疗" : "攻击") + "、2 防御、3 查看状态、4 逃跑、5 背包");
                 int action = Integer.parseInt(SCANNER.nextLine());
                 switch (action) {
                     case 1 -> {
@@ -161,47 +163,63 @@ public class Turn {
         return currentControllable;
     }
 
-    public void attack(){
+    public void attackOrHeal(){
         boolean needStop = false;
-        if(currentControllable != null){
-            while(!needStop) {
-                if (enemies.isEmpty()) {
-                    System.out.println("当前没有敌方单位");
-                    return;
-                }
-                StringBuilder whoBuilder = new StringBuilder();
-                HashMap<String, Integer> targets = new HashMap<>();
-                for (Enemy enemy : enemies) {
-                    String name = enemy.getName();
-                    if(!targets.containsKey(name)) {
-                        targets.put(enemy.getName(), enemies.indexOf(enemy));
-                    }
-                    else {
-                        try {
-                            System.out.println("存在具有相同名称的敌方单位，你要选第几个：");
-                            int index = Integer.parseInt(SCANNER.nextLine());
-                            Enemy target = enemies.get(index - 1);
+        while(!needStop) {
+            boolean isHealer = currentControllable instanceof Healer;
+            if (isHealer ? getControllablesInTeam().isEmpty() : enemies.isEmpty()) {
+                System.out.println("当前没有" + (isHealer ? "我方" : "敌方") + "单位");
+                return;
+            }
+            StringBuilder whoBuilder = new StringBuilder();
+            HashMap<String, Integer> targets = new HashMap<>();
+            for (UnitImpl unit : isHealer ? getControllablesInTeam() : enemies) {
+                String name = unit.getName();
+                if (!targets.containsKey(name)) {
+                    targets.put(unit.getName(), isHealer ? getControllablesInTeam().indexOf(unit) : enemies.indexOf(unit));
+                } else {
+                    try {
+                        System.out.println("存在具有相同名称的" + (isHealer ? "我方" : "敌方") + "单位，你要选第几个：");
+                        int index = Integer.parseInt(SCANNER.nextLine());
+                        UnitImpl target = isHealer ? getControllablesInTeam().get(index - 1) : enemies.get(index - 1);
+                        if (isHealer) {
+                            ((Healer) currentControllable).heal(target);
+                        } else {
                             currentControllable.attack(target);
-                            return;
-                        } catch (IndexOutOfBoundsException e) {
-                            System.out.println("没有那么多敌方单位");
-                            return;
                         }
+                        return;
+                    } catch (IndexOutOfBoundsException e) {
+                        System.out.println("没有那么多" + (isHealer ? "我方" : "敌方") + "单位");
+                        return;
                     }
                 }
-                whoBuilder.append("你要攻击谁")
-                        .append(targets.keySet());
-                System.out.println(whoBuilder);
-                String which = SCANNER.nextLine();
-                try {
+            }
+            whoBuilder.append("你要")
+                    .append(isHealer ? "治疗" : "攻击")
+                    .append("谁")
+                    .append(targets.keySet());
+            System.out.println(whoBuilder);
+
+            String which = SCANNER.nextLine();
+            try {
+                if (isHealer) {
+                    Controllable controllable = getControllablesInTeam().get(targets.get(which));
+                    ((Healer) currentControllable).heal(controllable);
+                } else {
                     Enemy target = enemies.get(targets.get(which));
                     currentControllable.attack(target);
-                } catch (NullPointerException e) {
-                    System.out.println("不存在的单位，请重新选择");
-                    continue;
                 }
-                needStop = true;
+            } catch (NullPointerException e) {
+                System.out.println("不存在的单位，请重新选择");
+                continue;
             }
+            needStop = true;
+        }
+    }
+
+    public void attack(){
+        if(currentControllable != null){
+            attackOrHeal();
         }
     }
 
