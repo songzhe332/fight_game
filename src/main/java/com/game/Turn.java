@@ -6,6 +6,7 @@ import com.game.unit.Enemy;
 import com.game.unit.Healer;
 import com.game.unit.UnitImpl;
 import com.game.unit.animal.Tiger;
+import com.game.unit.ghost.Ghost;
 import com.game.unit.zombie.Zombie;
 
 import java.util.*;
@@ -39,6 +40,10 @@ public class Turn {
         for(int i = 1; i <= enemyCount;i ++){
             if(Constants.RANDOM.nextInt(100) <= 75){
                 enemies.add(new Zombie());
+                actualCount ++;
+            }
+            else if(Constants.RANDOM.nextInt(100) <= 45){
+                enemies.add(new Ghost());
                 actualCount ++;
             }
         }
