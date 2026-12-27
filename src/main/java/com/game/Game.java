@@ -254,7 +254,7 @@ public class Game {
                     Debugger debugger = new Debugger(hp,damage,name);
                     System.out.println("是否突破队伍上线：");
                     String hitLimit = SCANNER.nextLine();
-                    if("是".equals(hitLimit)){
+                    if("否".equals(hitLimit)){
                         removeWhenFullTeam();
                     }
                     System.out.println("是否视为我方单位：");
