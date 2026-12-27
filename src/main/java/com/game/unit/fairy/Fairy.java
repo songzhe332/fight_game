@@ -21,5 +21,6 @@ public class Fairy extends Controllable implements Healer {
         HealField healField = new HealField("治疗领域");
         Game.getGame().getTurn().setCurrentField(healField);
         System.out.println(getName() + "展开了" + healField.getName());
+        healField.setFiledMaker(this);
     }
 }

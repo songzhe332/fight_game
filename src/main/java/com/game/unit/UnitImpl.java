@@ -2,6 +2,7 @@ package com.game.unit;
 
 public abstract class UnitImpl implements Unit{
     private float hp;
+    private float maxHp;
     private float damage;
     private String name;
     private boolean isPlaceHolder;
@@ -14,6 +15,7 @@ public abstract class UnitImpl implements Unit{
 
     public UnitImpl(float hp,float damage,String name){
         this.hp = hp;
+        this.maxHp = hp;
         this.damage = damage;
         this.name = name;
     }
@@ -25,7 +27,7 @@ public abstract class UnitImpl implements Unit{
     }
 
     public void setHp(float hp) {
-        this.hp = hp;
+        this.hp = Math.min(hp,maxHp);
     }
 
     public float getHp() {

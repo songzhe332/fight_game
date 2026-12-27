@@ -75,6 +75,9 @@ public class Turn {
     }
 
     public void tickField() {
+        if(currentField.getFiledMaker().isDied() || (currentField.getFiledMaker() instanceof Controllable controllable && !controllable.isInTeam())){
+            currentField = null;
+        }
         if(currentField != null){
             currentField.giveEffect();
         }
