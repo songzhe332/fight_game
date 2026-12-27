@@ -26,7 +26,7 @@ public class Fairy extends Controllable implements Healer {
             System.out.println(getName() + "展开了" + healField.getName());
             healField.setFiledMaker(this);
         }
-        else if(turn.getCurrentField().equals(healField)){
+        else if(turn.getCurrentField().equals(healField) && turn.getCurrentField().getFieldTimer() > 0){
             System.out.println(healField.getName() + "已被展开");
         }
     }
