@@ -13,7 +13,7 @@ public class Fairy extends Controllable implements Healer {
     }
 
     @Override
-    public void attack(UnitImpl target) {
+    public void heal(UnitImpl healer,UnitImpl target) {
         makeHealField();
     }
 
