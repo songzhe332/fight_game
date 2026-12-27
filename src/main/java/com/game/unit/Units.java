@@ -4,6 +4,7 @@ import com.game.unit.animal.Bear;
 import com.game.unit.animal.Cow;
 import com.game.unit.animal.Rabbit;
 import com.game.unit.animal.Tiger;
+import com.game.unit.debug.Debugger;
 import com.game.unit.fairy.Fairy;
 import com.game.unit.villager.Villager;
 
@@ -13,7 +14,8 @@ public enum Units {
     VILLAGER(Villager.class,"村民",false),
     COW(Cow.class,"奶牛",true),
     TIGER(Tiger.class,"老虎",true),
-    FAIRY(Fairy.class,"妖精",true);
+    FAIRY(Fairy.class,"妖精",true),
+    DEBUGGER(Debugger.class,null,false);
     final Class<? extends Unit> type;
     final String name;
     final boolean canEdit;

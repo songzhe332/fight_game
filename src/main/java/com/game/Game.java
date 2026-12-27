@@ -2,6 +2,7 @@ package com.game;
 
 import com.game.place.*;
 import com.game.unit.*;
+import com.game.unit.debug.Debugger;
 import com.game.unit.zombie.Zombie;
 
 import java.lang.reflect.Constructor;
@@ -232,7 +233,7 @@ public class Game {
             }
         }
         else {
-            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战");
+            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战、5 创建实体");
             int input = Integer.parseInt(SCANNER.nextLine());
             switch (input){
                 case 1 -> player.setMoney(player.getMoney() + 10000);
@@ -242,6 +243,26 @@ public class Game {
                     System.out.println("你想打几只僵尸：");
                     int zombieCount = Integer.parseInt(SCANNER.nextLine());
                     turn.start(zombieCount);
+                }
+                case 5 -> {
+                    System.out.println("名字：");
+                    String name = SCANNER.nextLine();
+                    System.out.println("血量：");
+                    float hp = Float.parseFloat(SCANNER.nextLine());
+                    System.out.println("伤害：");
+                    float damage = Float.parseFloat(SCANNER.nextLine());
+                    Debugger debugger = new Debugger(hp,damage,name);
+                    System.out.println("是否视为我方单位：");
+                    String isControllable = SCANNER.nextLine();
+                    if("是".equals(isControllable)){
+                        turn.getControllables().add(debugger);
+                    }
+                    System.out.println("是否加入队伍：");
+                    String addToTeam = SCANNER.nextLine();
+                    if("是".equals(addToTeam)){
+                        debugger.setInTeam(true);
+                    }
+                    System.out.println("已创建实体！");
                 }
             }
         }
