@@ -252,6 +252,11 @@ public class Game {
                     System.out.println("伤害：");
                     float damage = Float.parseFloat(SCANNER.nextLine());
                     Debugger debugger = new Debugger(hp,damage,name);
+                    System.out.println("是否突破队伍上线：");
+                    String hitLimit = SCANNER.nextLine();
+                    if("是".equals(hitLimit)){
+                        removeWhenFullTeam();
+                    }
                     System.out.println("是否视为我方单位：");
                     String isControllable = SCANNER.nextLine();
                     if("是".equals(isControllable)){
@@ -261,6 +266,11 @@ public class Game {
                     String addToTeam = SCANNER.nextLine();
                     if("是".equals(addToTeam)){
                         debugger.setInTeam(true);
+                    }
+                    System.out.println("是否强制加入队伍：");
+                    String mustAddToTeam = SCANNER.nextLine();
+                    if("是".equals(mustAddToTeam)){
+                        turn.getControllablesInTeam().add(debugger);
                     }
                     System.out.println("已创建实体！");
                 }
