@@ -252,7 +252,7 @@ public class Game {
                     System.out.println("伤害：");
                     float damage = Float.parseFloat(SCANNER.nextLine());
                     Debugger debugger = new Debugger(hp,damage,name);
-                    System.out.println("是否突破队伍上线：");
+                    System.out.println("是否突破队伍上限：");
                     String hitLimit = SCANNER.nextLine();
                     if("否".equals(hitLimit)){
                         removeWhenFullTeam();
