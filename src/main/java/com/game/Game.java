@@ -272,6 +272,11 @@ public class Game {
                     if("是".equals(mustAddToTeam)){
                         turn.getControllablesInTeam().add(debugger);
                     }
+                    System.out.println("是否设为当前单位");
+                    String isCurrent = SCANNER.nextLine();
+                    if("是".equals(isCurrent)){
+                        turn.setCurrentControllable(debugger);
+                    }
                     System.out.println("已创建实体！");
                 }
             }
