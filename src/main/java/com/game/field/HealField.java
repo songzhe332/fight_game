@@ -5,7 +5,7 @@ import com.game.unit.Controllable;
 
 public class HealField extends Field{
     public HealField(String name) {
-        super(name);
+        super(name,5);
     }
 
     @Override

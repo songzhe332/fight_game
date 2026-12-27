@@ -5,9 +5,19 @@ import com.game.unit.UnitImpl;
 public class Field {
     private String name;
     private UnitImpl filedMaker;
+    private int fieldTimer;
 
-    public Field(String name){
+    public Field(String name,int maxTime){
         this.name = name;
+        this.fieldTimer = maxTime;
+    }
+
+    public void setFieldTimer(int fieldTimer) {
+        this.fieldTimer = fieldTimer;
+    }
+
+    public int getFieldTimer() {
+        return fieldTimer;
     }
 
     public String getName() {

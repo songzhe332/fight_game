@@ -79,7 +79,15 @@ public class Turn {
             if(currentField.getFiledMaker().isDied() || (currentField.getFiledMaker() instanceof Controllable controllable && !controllable.isInTeam())){
                 currentField = null;
             }
-            currentField.giveEffect();
+            else {
+                currentField.setFieldTimer(currentField.getFieldTimer() - 1);
+                if(currentField.getFieldTimer() <= 0){
+                    currentField = null;
+                }
+                else {
+                    currentField.giveEffect();
+                }
+            }
         }
     }
 
