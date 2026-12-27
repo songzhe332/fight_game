@@ -1,5 +1,6 @@
 package com.game;
 
+import com.game.field.Field;
 import com.game.item.Item;
 import com.game.unit.Controllable;
 import com.game.unit.Enemy;
@@ -21,9 +22,14 @@ public class Turn {
     private static final Scanner SCANNER = Constants.SCANNER;
     private int diedEnemyCount = 0;
     private ArrayList<Enemy> alReadyDied = new ArrayList<>();
+    private Field currentField;
 
     public Turn(){
 
+    }
+
+    public void setCurrentField(Field currentField) {
+        this.currentField = currentField;
     }
 
     public void start(int enemyCount){
@@ -62,9 +68,16 @@ public class Turn {
             if(tickTurn()) {
                 enemyMove();
                 tickBleeding();
+                tickField();
             }
         }
         cleanup();
+    }
+
+    public void tickField() {
+        if(currentField != null){
+            currentField.giveEffect();
+        }
     }
 
     public void tickBleeding() {
