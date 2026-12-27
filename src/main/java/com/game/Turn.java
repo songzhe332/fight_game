@@ -82,9 +82,11 @@ public class Turn {
             else {
                 currentField.setFieldTimer(currentField.getFieldTimer() - 1);
                 if(currentField.getFieldTimer() <= 0){
+                    System.out.println(currentField.getName() + "已结束");
                     currentField = null;
                 }
                 else {
+                    System.out.println(currentField.getName() + "已触发，剩余" + currentField.getFieldTimer() + "回合");
                     currentField.giveEffect();
                 }
             }
