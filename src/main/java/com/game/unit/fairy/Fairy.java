@@ -1,6 +1,7 @@
 package com.game.unit.fairy;
 
 import com.game.Game;
+import com.game.Turn;
 import com.game.field.HealField;
 import com.game.unit.Controllable;
 import com.game.unit.Healer;
@@ -18,9 +19,15 @@ public class Fairy extends Controllable implements Healer {
     }
 
     public void makeHealField(){
+        Turn turn = Game.getGame().getTurn();
         HealField healField = new HealField("治疗领域");
-        Game.getGame().getTurn().setCurrentField(healField);
-        System.out.println(getName() + "展开了" + healField.getName());
-        healField.setFiledMaker(this);
+        if(!turn.getCurrentField().equals(healField)) {
+            turn.setCurrentField(healField);
+            System.out.println(getName() + "展开了" + healField.getName());
+            healField.setFiledMaker(this);
+        }
+        else {
+            System.out.println(healField.getName() + "已被展开");
+        }
     }
 }

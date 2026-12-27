@@ -74,6 +74,10 @@ public class Turn {
         cleanup();
     }
 
+    public Field getCurrentField() {
+        return currentField;
+    }
+
     public void tickField() {
         if(currentField != null){
             if(currentField.getFiledMaker().isDied() || (currentField.getFiledMaker() instanceof Controllable controllable && !controllable.isInTeam())){

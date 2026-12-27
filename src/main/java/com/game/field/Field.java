@@ -44,4 +44,12 @@ public class Field {
     public UnitImpl getFiledMaker() {
         return filedMaker;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if(obj instanceof Field){
+            return name.equals(((Field) obj).name);
+        }
+        return false;
+    }
 }
