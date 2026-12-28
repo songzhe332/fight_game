@@ -163,13 +163,19 @@ public class Game {
             }
             case FIGHT -> {
                 if(turn.getCurrentControllable().getHp() > turn.getCurrentControllable().getMaxHp() / 2){
-                    return  (T)Integer.valueOf(1);
+                    return (T)Integer.valueOf(1);
                 }
                 else if(!player.getInventory().getItems().isEmpty()){
                     return  (T)Integer.valueOf(5);
                 }
                 else if (!isAutoFightWithCheat){
                     return (T)Integer.valueOf(4);
+                }
+                else if(isAutoFightWithCheat){
+                    if(turn.getControllablesInTeam().isEmpty()){
+                        break;
+                    }
+                    return (T)Integer.valueOf(1);
                 }
             }
             case SAME_NAME -> {
