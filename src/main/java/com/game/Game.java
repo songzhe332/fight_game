@@ -171,7 +171,7 @@ public class Game {
                 else if (!isAutoFightWithCheat){
                     return (T)Integer.valueOf(4);
                 }
-                else if(isAutoFightWithCheat){
+                else {
                     if(turn.getControllablesInTeam().isEmpty()){
                         break;
                     }
@@ -451,7 +451,7 @@ public class Game {
             }
         }
         else {
-            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战、5 创建实体");
+            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战、5 创建实体、6 开启自动模式");
             int input = !isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.CHEAT);
             switch (input){
                 case 1 -> player.setMoney(player.getMoney() + 10000);
@@ -496,6 +496,16 @@ public class Game {
                         turn.setCurrentControllable(debugger);
                     }
                     System.out.println("已创建实体！");
+                }
+                case 6 -> {
+                    isAutoMode = true;
+                    System.out.println("是否自动打海量僵尸");
+                    String autoZombie = SCANNER.nextLine();
+                    if("是".equals(autoZombie)){
+                        vsZombie = true;
+                        System.out.println("要打多少");
+                        autoZombieCount = Integer.valueOf(SCANNER.nextLine());
+                    }
                 }
             }
         }
