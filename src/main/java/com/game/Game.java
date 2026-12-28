@@ -33,6 +33,7 @@ public class Game {
     private static boolean isAutoMode;
     private static boolean vsZombie;
     private static boolean needEnterCount;
+    private static boolean isAutoFightWithCheat;
     private static int autoZombieCount;
     private Enemy[] enemiesCanAddToTeam = {
             new Zombie()
@@ -100,14 +101,15 @@ public class Game {
         HOW_MUCH_TYPING,
         USE_ITEM,
         MORE,
-        CHEAT
+        CHEAT,
+        REALLY_CHEAT
     }
 
     public <T> T calcAutoChoice(AutoState state){
         switch (state){
             case MAIN -> {
                 if(vsZombie && !player.isCheater()){
-                    if(turn.getControllablesInTeam().isEmpty()){
+                    if(turn.getControllablesInTeam().size() < 4){
                         return (T)Integer.valueOf(2);
                     }
                     return (T)Integer.valueOf(6);
@@ -166,7 +168,7 @@ public class Game {
                 else if(!player.getInventory().getItems().isEmpty()){
                     return  (T)Integer.valueOf(5);
                 }
-                else {
+                else if (!isAutoFightWithCheat){
                     return (T)Integer.valueOf(4);
                 }
             }
@@ -232,21 +234,14 @@ public class Game {
                 }
             }
             case MORE -> {
-                if(turn.getControllablesInTeam().isEmpty()){
-                    break;
-                }
-                if(willAskCheat){
-                    willAskCheat = false;
-                    return (T)"是";
-                }
                 if(vsZombie){
-                    willAskCheat = true;
                     return (T)Integer.valueOf(2);
                 }
             }
             case CHEAT -> {
                 if(needEnterCount){
                     needEnterCount = false;
+                    isAutoFightWithCheat = true;
                     return (T)Integer.valueOf(autoZombieCount);
                 }
                 if(vsZombie){
@@ -254,10 +249,13 @@ public class Game {
                     return (T)Integer.valueOf(4);
                 }
             }
+            case REALLY_CHEAT -> {
+                return (T)"是";
+            }
         }
         isAutoMode = false;
         System.out.println("自动模式已停止");
-        return (T)"";
+        return (T)Integer.valueOf(0);
     }
 
     public void run(){
@@ -412,9 +410,6 @@ public class Game {
         StringBuilder moreBuilder = new StringBuilder();
         moreBuilder.append("1 查看玩家信息、2 作弊菜单");
         System.out.println(moreBuilder);
-        if(isAutoMode() && turn.getControllablesInTeam().isEmpty()){
-            isAutoMode = false;
-        }
         int input = !isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.MORE);
         switch (input){
             case 1 -> showPlayerInfo();
@@ -439,7 +434,7 @@ public class Game {
     public void showCheatMenu(){
         if(!player.isCheater()) {
             System.out.println("真的要作弊吗？");
-            String input = !isAutoMode() ? SCANNER.nextLine() : calcAutoChoice(AutoState.MORE);
+            String input = !isAutoMode() ? SCANNER.nextLine() : calcAutoChoice(AutoState.REALLY_CHEAT);
             if ("是".equals(input) || "对".equals(input)) {
                 player.setCheater(true);
                 System.out.println("已开启作弊");
