@@ -124,6 +124,7 @@ public class Turn {
         enemies.clear();
         diedEnemyCount = 0;
         alReadyDied.clear();
+        turnCount = 1;
     }
 
     public void tickDeath(){
