@@ -81,7 +81,8 @@ public class Game {
     public <T> T calcAutoChoice(AutoState state){
         switch (state){
             case MAIN -> {
-                if(currentPlace instanceof MoneyTree && player.getMoney() < 5){
+                if(currentPlace instanceof MoneyTree && player.getMoney() < 5
+                || currentPlace instanceof Market && player.getMoney() >= 5){
                     return (T)Integer.valueOf(4);
                 }
                 if(getPlayer().getInventory().getItems().isEmpty()){
@@ -90,7 +91,7 @@ public class Game {
                 if(turn != null && turn.getControllablesInTeam().size() < 4){
                     return (T)Integer.valueOf(2);
                 }
-                else {
+                if(!player.getInventory().getItems().isEmpty()) {
                     return (T)Integer.valueOf(1);
                 }
             }
@@ -160,6 +161,9 @@ public class Game {
             case ENTER_PLACE -> {
                 if(!(currentPlace instanceof MoneyTree) && player.getInventory().getItems().isEmpty() && player.getMoney() < 5){
                     return (T)getPlace(MoneyTree.class).getName();
+                }
+                else {
+                    return (T)getPlace(Market.class).getName();
                 }
             }
         }
