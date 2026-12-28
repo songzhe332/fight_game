@@ -2,7 +2,10 @@ package com.game;
 
 import com.game.place.*;
 import com.game.unit.*;
+import com.game.unit.animal.Bear;
+import com.game.unit.animal.Tiger;
 import com.game.unit.debug.Debugger;
+import com.game.unit.fairy.Fairy;
 import com.game.unit.zombie.Zombie;
 
 import java.lang.reflect.Constructor;
@@ -24,10 +27,25 @@ public class Game {
     };
     private Player player = new Player(new Inventory());
     private static Game game;
+    private static boolean isAutoMode;
     private Enemy[] enemiesCanAddToTeam = {
             new Zombie()
     };
+
+    private boolean hasTiger = false;
+    private boolean hasFairy = false;
+    private boolean hasBear = false;
     public static void main(String[] args) {
+        for(String arg : args){
+            if(arg.equals("--help")){
+                StringBuilder helpBuilder = new StringBuilder();
+                helpBuilder.append("--help可用于显示这些文本");
+                helpBuilder.append("--auto可以自动游玩");
+            }
+            else if(arg.equals("--auto")){
+                isAutoMode = true;
+            }
+        }
         Game game = new Game();
         game.run();
     }
@@ -50,6 +68,104 @@ public class Game {
         }
     }
 
+    public enum AutoState{
+        MAIN,
+        TEAM,
+        FIGHT,
+        SAME_NAME,
+        HEAL,
+        ATTACK,
+        ENTER_PLACE
+    }
+
+    public <T> T calcAutoChoice(AutoState state){
+        switch (state){
+            case MAIN -> {
+                if(currentPlace instanceof MoneyTree && player.getMoney() < 5){
+                    return (T)Integer.valueOf(4);
+                }
+                if(getPlayer().getInventory().getItems().isEmpty()){
+                    return (T)Integer.valueOf(5);
+                }
+                if(turn != null && turn.getControllablesInTeam().size() < 4){
+                    return (T)Integer.valueOf(2);
+                }
+                else {
+                    return (T)Integer.valueOf(1);
+                }
+            }
+            case TEAM -> {
+                if(turn != null){
+                    for(Controllable controllable : turn.getControllablesInTeam()){
+                        if(controllable instanceof Tiger){
+                            hasTiger = true;
+                        }
+                        if(controllable instanceof Fairy){
+                            hasFairy = true;
+                        }
+                        if(controllable instanceof Bear){
+                            hasBear = true;
+                        }
+                    }
+                    if(!hasBear){
+                        return (T) Units.BEAR.getName();
+                    }
+                    if(!hasFairy){
+                        return (T) Units.FAIRY.getName();
+                    }
+                    if(!hasTiger){
+                        return (T)Units.TIGER.getName();
+                    }
+                    return (T)Units.RABBIT.getName();
+                }
+            }
+            case FIGHT -> {
+                if(turn.getCurrentControllable().getHp() > turn.getCurrentControllable().getMaxHp() / 2){
+                    return  (T)Integer.valueOf(1);
+                }
+                else if(!player.getInventory().getItems().isEmpty()){
+                    return  (T)Integer.valueOf(5);
+                }
+                else {
+                    return (T)Integer.valueOf(4);
+                }
+            }
+            case SAME_NAME -> {
+                Enemy lowHp = turn.getEnemies().get(0);
+                for(Enemy enemy : turn.getEnemies()){
+                    if(enemy.getHp() < lowHp.getHp()){
+                        lowHp = enemy;
+                    }
+                }
+                return (T) Integer.valueOf(turn.getEnemies().indexOf(lowHp) + 1);
+            }
+            case HEAL -> {
+                Controllable lowHp = turn.getControllablesInTeam().get(0);
+                for(Controllable controllable : turn.getControllablesInTeam()){
+                    if(controllable.getHp() < lowHp.getHp()){
+                        lowHp = controllable;
+                    }
+                }
+                return (T)lowHp.getName();
+            }
+            case ATTACK -> {
+                Enemy lowHp = turn.getEnemies().get(0);
+                for(Enemy enemy : turn.getEnemies()){
+                    if(enemy.getHp() < lowHp.getHp()){
+                        lowHp = enemy;
+                    }
+                }
+                return (T)lowHp.getName();
+            }
+            case ENTER_PLACE -> {
+                if(!(currentPlace instanceof MoneyTree) && player.getInventory().getItems().isEmpty() && player.getMoney() < 5){
+                    return (T)getPlace(MoneyTree.class).getName();
+                }
+            }
+        }
+        return (T)"";
+    }
+
     public void run(){
         isRunning = true;
         currentPlace = places[0];
@@ -58,7 +174,7 @@ public class Game {
             tickNuke();
             System.out.println("请选择操作，1 开始战斗、2 编辑编队、3 查看敌我信息、4 与场景交互、5 前往某处场景、6 更多、7 退出");
             try {
-                int input = Integer.parseInt(SCANNER.nextLine());
+                int input = !isAutoMode ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.MAIN);
                 switch (input) {
                     case 1 -> startFighting();
                     case 2 -> editTeam();
@@ -73,6 +189,10 @@ public class Game {
                 badInput();
             }
         }
+    }
+
+    public static boolean isAutoMode() {
+        return isAutoMode;
     }
 
     public void startFighting(){
@@ -125,7 +245,7 @@ public class Game {
         }
         turn.getControllables().addAll(controllables);
         System.out.println("请从中选择：" + controllableNames);
-        String name = SCANNER.nextLine();
+        String name = !isAutoMode ? SCANNER.nextLine() : calcAutoChoice(AutoState.TEAM);
         for(Controllable controllable : turn.getControllables()){
             if(controllable.getName().equals(name)){
                 if(!controllable.isInTeam()){
@@ -169,7 +289,7 @@ public class Game {
                 .append("你要去哪")
                 .append(Arrays.toString(places));
         System.out.println(placeBuilder);
-        String where = SCANNER.nextLine();
+        String where = !isAutoMode() ? SCANNER.nextLine() : calcAutoChoice(AutoState.ENTER_PLACE);
         for(Place place : places){
             if(where.equals(place.getName())){
                 if(currentPlace != null){

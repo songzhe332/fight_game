@@ -70,4 +70,8 @@ public abstract class UnitImpl implements Unit{
     public boolean isBleeding() {
         return bleeding;
     }
+
+    public float getMaxHp() {
+        return maxHp;
+    }
 }

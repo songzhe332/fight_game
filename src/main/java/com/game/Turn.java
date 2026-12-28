@@ -154,8 +154,9 @@ public class Turn {
         turnCount ++;
         if(isControlling) {
             try {
+                Game game = Game.getGame();
                 System.out.println("你要进行什么操作 1 " + (currentControllable instanceof Healer ? "治疗" : "攻击") + "、2 防御、3 查看状态、4 逃跑、5 背包、6 作弊");
-                int action = Integer.parseInt(SCANNER.nextLine());
+                int action = !Game.isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : game.calcAutoChoice(Game.AutoState.FIGHT);
                 switch (action) {
                     case 1 -> {
                         attack();
@@ -179,7 +180,6 @@ public class Turn {
                     }
                     case 5 -> showInventory();
                     case 6 -> {
-                        Game game = Game.getGame();
                         if(game.getPlayer().isCheater()){
                             game.showCheatMenu();
                         }
@@ -247,8 +247,9 @@ public class Turn {
                     targets.put(unit.getName(), isHealer ? getControllablesInTeam().indexOf(unit) : enemies.indexOf(unit));
                 } else {
                     try {
+                        Game game = Game.getGame();
                         System.out.println("存在具有相同名称的" + (isHealer ? "我方" : "敌方") + "单位，你要选第几个：");
-                        int index = Integer.parseInt(SCANNER.nextLine());
+                        int index = !Game.isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : game.calcAutoChoice(Game.AutoState.SAME_NAME);
                         UnitImpl target = isHealer ? getControllablesInTeam().get(index - 1) : enemies.get(index - 1);
                         if (isHealer) {
                             ((Healer) currentControllable).heal(currentControllable,target);
@@ -268,7 +269,9 @@ public class Turn {
                     .append(targets.keySet());
             System.out.println(whoBuilder);
 
-            String which = SCANNER.nextLine();
+            Game game = Game.getGame();
+
+            String which = !Game.isAutoMode() ? SCANNER.nextLine() : isHealer ? game.calcAutoChoice(Game.AutoState.HEAL) : game.calcAutoChoice(Game.AutoState.ATTACK);
             try {
                 if (isHealer) {
                     Controllable controllable = getControllablesInTeam().get(targets.get(which));
