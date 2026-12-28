@@ -31,23 +31,37 @@ public class Game {
     private Player player = new Player(new Inventory());
     private static Game game;
     private static boolean isAutoMode;
+    private static boolean vsZombie;
+    private static boolean needEnterCount;
+    private static int autoZombieCount;
     private Enemy[] enemiesCanAddToTeam = {
             new Zombie()
     };
 
-    private boolean hasTiger = false;
-    private boolean hasFairy = false;
-    private boolean hasBear = false;
-    private boolean hasRabbit = false;
+    private boolean hasTiger;
+    private boolean hasFairy;
+    private boolean hasBear;
+    private boolean hasRabbit;
+    private boolean willAskCheat;
     public static void main(String[] args) {
         for(String arg : args){
             if(arg.equals("--help")){
                 StringBuilder helpBuilder = new StringBuilder();
                 helpBuilder.append("--help可用于显示这些文本");
                 helpBuilder.append("--auto可以自动游玩");
+                helpBuilder.append("--vs-zombie <数量> 可以让自动游玩打多只僵尸");
+                System.out.println(helpBuilder);
             }
-            else if(arg.equals("--auto")){
+            if(arg.equals("--auto")){
                 isAutoMode = true;
+            }
+            if (arg.equals("--vs-zombie")) {
+                vsZombie = true;
+            }
+            if(vsZombie){
+                try {
+                    autoZombieCount = Integer.parseInt(arg);
+                } catch (NumberFormatException e) {}
             }
         }
         Game game = new Game();
@@ -84,12 +98,23 @@ public class Game {
         MARKET,
         PRODUCT_NAME_TYPING,
         HOW_MUCH_TYPING,
-        USE_ITEM
+        USE_ITEM,
+        MORE,
+        CHEAT
     }
 
     public <T> T calcAutoChoice(AutoState state){
         switch (state){
             case MAIN -> {
+                if(vsZombie && !player.isCheater()){
+                    if(turn.getControllablesInTeam().isEmpty()){
+                        return (T)Integer.valueOf(2);
+                    }
+                    return (T)Integer.valueOf(6);
+                }
+                if(vsZombie && player.isCheater()){
+                    return (T)Integer.valueOf(6);
+                }
                 if(currentPlace instanceof MoneyTree && player.getMoney() < 5
                 || currentPlace instanceof Market && player.getMoney() >= 5){
                     return (T)Integer.valueOf(4);
@@ -204,6 +229,29 @@ public class Game {
                     if(item instanceof Apple apple){
                         return (T)apple.getName();
                     }
+                }
+            }
+            case MORE -> {
+                if(turn.getControllablesInTeam().isEmpty()){
+                    break;
+                }
+                if(willAskCheat){
+                    willAskCheat = false;
+                    return (T)"是";
+                }
+                if(vsZombie){
+                    willAskCheat = true;
+                    return (T)Integer.valueOf(2);
+                }
+            }
+            case CHEAT -> {
+                if(needEnterCount){
+                    needEnterCount = false;
+                    return (T)Integer.valueOf(autoZombieCount);
+                }
+                if(vsZombie){
+                    needEnterCount = true;
+                    return (T)Integer.valueOf(4);
                 }
             }
         }
@@ -364,7 +412,10 @@ public class Game {
         StringBuilder moreBuilder = new StringBuilder();
         moreBuilder.append("1 查看玩家信息、2 作弊菜单");
         System.out.println(moreBuilder);
-        int input = Integer.parseInt(SCANNER.nextLine());
+        if(isAutoMode() && turn.getControllablesInTeam().isEmpty()){
+            isAutoMode = false;
+        }
+        int input = !isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.MORE);
         switch (input){
             case 1 -> showPlayerInfo();
             case 2 -> showCheatMenu();
@@ -388,7 +439,7 @@ public class Game {
     public void showCheatMenu(){
         if(!player.isCheater()) {
             System.out.println("真的要作弊吗？");
-            String input = SCANNER.nextLine();
+            String input = !isAutoMode() ? SCANNER.nextLine() : calcAutoChoice(AutoState.MORE);
             if ("是".equals(input) || "对".equals(input)) {
                 player.setCheater(true);
                 System.out.println("已开启作弊");
@@ -400,14 +451,14 @@ public class Game {
         }
         else {
             System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战、5 创建实体");
-            int input = Integer.parseInt(SCANNER.nextLine());
+            int input = !isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.CHEAT);
             switch (input){
                 case 1 -> player.setMoney(player.getMoney() + 10000);
                 case 2 -> makeSin(100,false);
                 case 3 -> player.setCheater(false);
                 case 4 -> {
                     System.out.println("你想打几只僵尸：");
-                    int zombieCount = Integer.parseInt(SCANNER.nextLine());
+                    int zombieCount = !isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.CHEAT);
                     turn.start(zombieCount);
                 }
                 case 5 -> {
