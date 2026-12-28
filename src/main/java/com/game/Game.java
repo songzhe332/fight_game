@@ -1,8 +1,11 @@
 package com.game;
 
+import com.game.item.Apple;
+import com.game.item.Item;
 import com.game.place.*;
 import com.game.unit.*;
 import com.game.unit.animal.Bear;
+import com.game.unit.animal.Rabbit;
 import com.game.unit.animal.Tiger;
 import com.game.unit.debug.Debugger;
 import com.game.unit.fairy.Fairy;
@@ -35,6 +38,7 @@ public class Game {
     private boolean hasTiger = false;
     private boolean hasFairy = false;
     private boolean hasBear = false;
+    private boolean hasRabbit = false;
     public static void main(String[] args) {
         for(String arg : args){
             if(arg.equals("--help")){
@@ -75,7 +79,12 @@ public class Game {
         SAME_NAME,
         HEAL,
         ATTACK,
-        ENTER_PLACE
+        ENTER_PLACE,
+        MONEY_TREE,
+        MARKET,
+        PRODUCT_NAME_TYPING,
+        HOW_MUCH_TYPING,
+        USE_ITEM
     }
 
     public <T> T calcAutoChoice(AutoState state){
@@ -107,6 +116,9 @@ public class Game {
                         if(controllable instanceof Bear){
                             hasBear = true;
                         }
+                        if(controllable instanceof Rabbit){
+                            hasRabbit = true;
+                        }
                     }
                     if(!hasBear){
                         return (T) Units.BEAR.getName();
@@ -117,7 +129,9 @@ public class Game {
                     if(!hasTiger){
                         return (T)Units.TIGER.getName();
                     }
-                    return (T)Units.RABBIT.getName();
+                    if(!hasRabbit) {
+                        return (T) Units.RABBIT.getName();
+                    }
                 }
             }
             case FIGHT -> {
@@ -164,6 +178,32 @@ public class Game {
                 }
                 else {
                     return (T)getPlace(Market.class).getName();
+                }
+            }
+            case MONEY_TREE -> {
+                if(player.getMoney() < 5){
+                    return (T)"是";
+                }
+                else {
+                    return (T)"否";
+                }
+            }
+            case MARKET -> {
+                if(player.getInventory().getItems().isEmpty()){
+                    return (T)Integer.valueOf(1);
+                }
+            }
+            case PRODUCT_NAME_TYPING -> {
+                return (T)"苹果";
+            }
+            case HOW_MUCH_TYPING -> {
+                return (T)Integer.valueOf(1);
+            }
+            case USE_ITEM -> {
+                for(Item item : player.getInventory().getItems()){
+                    if(item instanceof Apple apple){
+                        return (T)apple.getName();
+                    }
                 }
             }
         }

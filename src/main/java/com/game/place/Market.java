@@ -40,7 +40,8 @@ public class Market extends Place{
                 .append("\n")
                 .append("1 购买、2 出售");
         System.out.println(marketBuilder);
-        int input = Integer.parseInt(Constants.SCANNER.nextLine());
+        Game game = Game.getGame();
+        int input = !Game.isAutoMode() ? Integer.parseInt(Constants.SCANNER.nextLine()) : game.calcAutoChoice(Game.AutoState.MARKET);
         switch (input){
             case 1 -> doBuy();
             case 2 -> doSell();
@@ -74,10 +75,11 @@ public class Market extends Place{
         StringBuilder buyBuilder = new StringBuilder();
         buyBuilder.append("你想要啥：");
         System.out.println(buyBuilder);
-        String what = Constants.SCANNER.nextLine();
+        Game game = Game.getGame();
+        String what = !Game.isAutoMode() ? Constants.SCANNER.nextLine() : game.calcAutoChoice(Game.AutoState.PRODUCT_NAME_TYPING);
         System.out.println("要多少：");
         try {
-            int howMany = Integer.parseInt(Constants.SCANNER.nextLine());
+            int howMany = !Game.isAutoMode() ? Integer.parseInt(Constants.SCANNER.nextLine()) : game.calcAutoChoice(Game.AutoState.HOW_MUCH_TYPING);
             for (Item item : items) {
                 if (item.getName().equals(what)) {
                     Player player = Game.getGame().getPlayer();

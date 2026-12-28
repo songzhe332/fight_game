@@ -21,7 +21,8 @@ public class MoneyTree extends Place{
         isMakeMoney = true;
         while(isMakeMoney) {
             System.out.println("是否开始摇动摇钱树");
-            String shouldMakeMoney = Constants.SCANNER.nextLine();
+            Game game = Game.getGame();
+            String shouldMakeMoney = !Game.isAutoMode() ? Constants.SCANNER.nextLine() : game.calcAutoChoice(Game.AutoState.MONEY_TREE);
             if ("是".equals(shouldMakeMoney)) {
                 if (Constants.RANDOM.nextInt(100) <= 30) {
                     Player player = Game.getGame().getPlayer();

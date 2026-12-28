@@ -213,7 +213,8 @@ public class Turn {
                 .append("\n");
         System.out.println(inventoryBuilder);
         System.out.println("你想使用哪个");
-        String itemName = SCANNER.nextLine();
+        Game game = Game.getGame();
+        String itemName = !Game.isAutoMode() ? SCANNER.nextLine() : game.calcAutoChoice(Game.AutoState.USE_ITEM);
         for(Item item : Game.getGame().getPlayer().getInventory().getItems()){
             if(item.getName().equals(itemName)){
                 if(item.isCanUse()) {
