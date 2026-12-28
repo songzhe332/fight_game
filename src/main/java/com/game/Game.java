@@ -207,6 +207,8 @@ public class Game {
                 }
             }
         }
+        isAutoMode = false;
+        System.out.println("自动模式已停止1");
         return (T)"";
     }
 
