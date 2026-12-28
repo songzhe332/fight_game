@@ -208,7 +208,7 @@ public class Game {
             }
         }
         isAutoMode = false;
-        System.out.println("自动模式已停止1");
+        System.out.println("自动模式已停止");
         return (T)"";
     }
 
