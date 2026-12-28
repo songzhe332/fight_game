@@ -154,7 +154,7 @@ public class Turn {
         turnCount ++;
         if(isControlling) {
             try {
-                System.out.println("你要进行什么操作 1 " + (currentControllable instanceof Healer ? "治疗" : "攻击") + "、2 防御、3 查看状态、4 逃跑、5 背包");
+                System.out.println("你要进行什么操作 1 " + (currentControllable instanceof Healer ? "治疗" : "攻击") + "、2 防御、3 查看状态、4 逃跑、5 背包、6 作弊");
                 int action = Integer.parseInt(SCANNER.nextLine());
                 switch (action) {
                     case 1 -> {
@@ -178,6 +178,15 @@ public class Turn {
                         return false;
                     }
                     case 5 -> showInventory();
+                    case 6 -> {
+                        Game game = Game.getGame();
+                        if(game.getPlayer().isCheater()){
+                            game.showCheatMenu();
+                        }
+                        else {
+                            System.out.println("请先成为作弊者！");
+                        }
+                    }
                     default -> {
                         Game.noImpl();
                         return false;
