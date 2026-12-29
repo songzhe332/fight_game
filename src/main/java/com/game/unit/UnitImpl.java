@@ -1,7 +1,5 @@
 package com.game.unit;
 
-import com.game.unit.enemy.trio.Trio;
-
 public abstract class UnitImpl implements Unit{
     private float hp;
     private float maxHp;
