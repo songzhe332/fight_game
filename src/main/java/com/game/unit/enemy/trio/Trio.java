@@ -39,6 +39,7 @@ public class Trio extends Enemy {
                 if(!diedPartList.contains(part)) {
                     diedPartList.add(part);
                     diedParts++;
+                    System.out.println(part.getName() + "已阵亡");
                 }
             }
         }
@@ -48,9 +49,7 @@ public class Trio extends Enemy {
         }
     }
 
-    @Override
-    public void attack(UnitImpl target) {
-        currentPart.attack(target);
+    public void moveCurrentToNext(){
         int currentIndex = 0;
         for(int i = 0;i < trioParts.length;i ++){
             if(currentPart.equals(trioParts[i])){
@@ -64,5 +63,14 @@ public class Trio extends Enemy {
         else {
             currentPart = trioParts[0];
         }
+        if(diedPartList.contains(currentPart)){
+            moveCurrentToNext();
+        }
+    }
+
+    @Override
+    public void attack(UnitImpl target) {
+        currentPart.attack(target);
+        moveCurrentToNext();
     }
 }
