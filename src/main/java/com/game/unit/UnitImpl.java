@@ -1,5 +1,7 @@
 package com.game.unit;
 
+import com.game.unit.enemy.trio.Trio;
+
 public abstract class UnitImpl implements Unit{
     private float hp;
     private float maxHp;
@@ -22,6 +24,9 @@ public abstract class UnitImpl implements Unit{
 
     @Override
     public void attack(UnitImpl target) {
+        if(target instanceof Trio trio){
+            trio.setAttacker(this);
+        }
         target.setHp(target.hp - damage);
         System.out.println(name + "攻击了" + target.name);
     }
