@@ -1,4 +1,4 @@
-package com.game.unit.zombie;
+package com.game.unit.enemy.zombie;
 
 import com.game.unit.Enemy;
 

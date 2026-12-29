@@ -7,8 +7,9 @@ import com.game.unit.Enemy;
 import com.game.unit.Healer;
 import com.game.unit.UnitImpl;
 import com.game.unit.animal.Tiger;
-import com.game.unit.ghost.Ghost;
-import com.game.unit.zombie.Zombie;
+import com.game.unit.enemy.ghost.Ghost;
+import com.game.unit.enemy.trio.Trio;
+import com.game.unit.enemy.zombie.Zombie;
 
 import java.util.*;
 
@@ -32,6 +33,22 @@ public class Turn {
         this.currentField = currentField;
     }
 
+    public boolean genEnemy(){
+        if(Constants.RANDOM.nextInt(100) <= 75){
+            enemies.add(new Zombie());
+            return true;
+        }
+        else if(Constants.RANDOM.nextInt(100) <= 45){
+            enemies.add(new Ghost());
+            return true;
+        }
+        else if(Constants.RANDOM.nextInt(100) <= 45){
+            enemies.add(new Trio());
+            return true;
+        }
+        return false;
+    }
+
     public void start(int enemyCount){
         if(!getControllablesInTeam().isEmpty()) {
             currentControllable = getControllablesInTeam().getFirst();
@@ -44,13 +61,8 @@ public class Turn {
         placeHolder.setPlaceHolder(true);
         int actualCount = 0;
         for(int i = 1; i <= enemyCount;i ++){
-            if(Constants.RANDOM.nextInt(100) <= 75){
-                enemies.add(new Zombie());
-                actualCount ++;
-            }
-            else if(Constants.RANDOM.nextInt(100) <= 45){
-                enemies.add(new Ghost());
-                actualCount ++;
+            if(genEnemy()) {
+                actualCount++;
             }
         }
         if(enemies.isEmpty()){

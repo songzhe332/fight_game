@@ -9,7 +9,7 @@ import com.game.unit.animal.Rabbit;
 import com.game.unit.animal.Tiger;
 import com.game.unit.debug.Debugger;
 import com.game.unit.fairy.Fairy;
-import com.game.unit.zombie.Zombie;
+import com.game.unit.enemy.zombie.Zombie;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;

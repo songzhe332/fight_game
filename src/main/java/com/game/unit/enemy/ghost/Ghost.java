@@ -1,4 +1,4 @@
-package com.game.unit.ghost;
+package com.game.unit.enemy.ghost;
 
 import com.game.unit.Enemy;
 

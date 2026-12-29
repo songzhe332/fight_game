@@ -1,0 +1,44 @@
+package com.game.unit.enemy.trio;
+
+import com.game.unit.Enemy;
+import com.game.unit.UnitImpl;
+
+public class Trio extends Enemy {
+    private TrioPart currentPart;
+    private final TrioPart[] trioParts = {
+            new TrioPart(getMaxHp() / 3,getDamage() / 3,"部位一"),
+            new TrioPart(getMaxHp() / 3,getDamage() / 3,"部位二"),
+            new TrioPart(getMaxHp() / 3,getDamage() / 3,"部位三")
+    };
+    private int diedParts;
+    public Trio() {
+        super(135.0f, 7.0f, "三位一体");
+        currentPart = trioParts[0];
+    }
+
+    @Override
+    public void attack(UnitImpl target) {
+        for(TrioPart part : trioParts){
+            if(part.isDied()){
+                diedParts ++;
+            }
+        }
+        if(diedParts >= 3){
+            this.setHp(0.0f);
+        }
+        currentPart.attack(target);
+        int currentIndex = 0;
+        for(int i = 0;i < trioParts.length;i ++){
+            if(currentPart.equals(trioParts[i])){
+                currentIndex = i;
+                break;
+            }
+        }
+        if(currentIndex < trioParts.length - 1){
+            currentPart = trioParts[currentIndex + 1];
+        }
+        else {
+            currentPart = trioParts[0];
+        }
+    }
+}
