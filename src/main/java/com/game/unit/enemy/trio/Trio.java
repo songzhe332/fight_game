@@ -3,6 +3,8 @@ package com.game.unit.enemy.trio;
 import com.game.unit.Enemy;
 import com.game.unit.UnitImpl;
 
+import java.util.ArrayList;
+
 public class Trio extends Enemy {
     private UnitImpl attacker;
     private TrioPart currentPart;
@@ -11,6 +13,7 @@ public class Trio extends Enemy {
             new TrioPart(getMaxHp() / 3,getDamage() / 3,"部位二"),
             new TrioPart(getMaxHp() / 3,getDamage() / 3,"部位三")
     };
+    private final ArrayList<TrioPart> diedPartList = new ArrayList<>();
     private int diedParts;
     public Trio() {
         super(135.0f, 7.0f, "三位一体");
@@ -33,7 +36,10 @@ public class Trio extends Enemy {
     public void tickTrioDie(){
         for(TrioPart part : trioParts){
             if(part.getHp() <= 0){
-                diedParts ++;
+                if(!diedPartList.contains(part)) {
+                    diedPartList.add(part);
+                    diedParts++;
+                }
             }
         }
         if(diedParts >= 3){
