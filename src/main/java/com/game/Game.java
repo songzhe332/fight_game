@@ -297,7 +297,7 @@ public class Game {
     }
 
     public void startFighting(){
-        int enemyCount = Constants.RANDOM.nextInt(1,3);
+        int enemyCount = Constants.RANDOM.nextInt(1,4);
         turn.start(enemyCount);
     }
 
