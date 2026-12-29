@@ -19,7 +19,7 @@ public class Trio extends Enemy {
     @Override
     public void setHp(float hp) {
         if(currentPart != null){
-            currentPart.setHp(hp);
+            currentPart.setHp(hp / 3);
         }
     }
 
