@@ -30,6 +30,11 @@ public abstract class UnitImpl implements Unit{
         this.hp = Math.min(hp,maxHp);
     }
 
+    public void setHpAndMaxHp(float hp) {
+        this.maxHp = hp;
+        setHp(hp);
+    }
+
     public float getHp() {
         return hp;
     }

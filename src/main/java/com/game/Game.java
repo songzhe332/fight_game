@@ -518,7 +518,7 @@ public class Game {
                     for(Enemy enemy : turn.getEnemies()){
                         if(enemy instanceof Trio trio){
                             for(TrioPart part : trio.getTrioParts()){
-                                part.setHp(hp);
+                                part.setHpAndMaxHp(hp);
                                 System.out.println("已将" + part.getName() + "的血量设置为" + hp);
                             }
                         }
