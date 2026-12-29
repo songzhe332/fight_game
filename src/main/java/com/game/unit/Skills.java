@@ -17,6 +17,10 @@ public class Skills {
         if(target instanceof Trio trio){
             trio.setAttacker(attacker);
         }
+        if(attacker.getHp() <= 0){
+            attacker.setDied(true);
+            return;
+        }
         target.setHp(target.getHp() - damage);
     }
 
