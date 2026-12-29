@@ -159,6 +159,9 @@ public class Game {
                     if(!hasRabbit) {
                         return (T) Units.RABBIT.getName();
                     }
+                    System.out.println("队伍中存在意料外的队友！");
+                    isAutoMode = false;
+                    return (T)"";
                 }
             }
             case FIGHT -> {
