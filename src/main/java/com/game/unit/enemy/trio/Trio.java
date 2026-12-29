@@ -24,7 +24,7 @@ public class Trio extends Enemy {
     public void setHp(float hp) {
         if(currentPart != null){
             if(attacker != null) {
-                currentPart.setHp((currentPart.getHp() - attacker.getDamage()) / 3);
+                currentPart.setHp(currentPart.getHp() - attacker.getDamage());
             }
         }
     }
