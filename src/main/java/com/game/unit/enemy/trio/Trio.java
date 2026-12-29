@@ -33,7 +33,7 @@ public class Trio extends Enemy {
     @Override
     public void attack(UnitImpl target) {
         for(TrioPart part : trioParts){
-            if(part.isDied()){
+            if(part.getHp() <= 0){
                 diedParts ++;
             }
         }
