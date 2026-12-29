@@ -22,7 +22,7 @@ public abstract class UnitImpl implements Unit{
 
     @Override
     public void attack(UnitImpl target) {
-        target.setHp(target.hp - damage);
+        Skills.attack(this,target,damage);
         System.out.println(name + "攻击了" + target.name);
     }
 
