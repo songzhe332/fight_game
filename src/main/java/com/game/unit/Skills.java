@@ -14,14 +14,16 @@ public class Skills {
     }
 
     public static void attack(UnitImpl attacker,UnitImpl target, float damage){
-        if(target instanceof Trio trio){
-            trio.setAttacker(attacker);
-        }
         if(attacker.getHp() <= 0){
             attacker.setDied(true);
             return;
         }
-        target.setHp(target.getHp() - damage);
+        if(target instanceof Trio trio){
+            trio.getCurrentPart().setHp(trio.getCurrentPart().getHp() - damage);
+        }
+        else {
+            target.setHp(target.getHp() - damage);
+        }
     }
 
     public static void bleedBase(UnitImpl attacker,UnitImpl target){
