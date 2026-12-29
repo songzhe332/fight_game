@@ -8,6 +8,8 @@ import com.game.unit.animal.Bear;
 import com.game.unit.animal.Rabbit;
 import com.game.unit.animal.Tiger;
 import com.game.unit.debug.Debugger;
+import com.game.unit.enemy.trio.Trio;
+import com.game.unit.enemy.trio.TrioPart;
 import com.game.unit.fairy.Fairy;
 import com.game.unit.enemy.zombie.Zombie;
 
@@ -454,7 +456,7 @@ public class Game {
             }
         }
         else {
-            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战、5 创建实体、6 开启自动模式");
+            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战、5 创建实体、6 开启自动模式、7 设置三位一体的三个部位的血量");
             int input = !isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.CHEAT);
             switch (input){
                 case 1 -> player.setMoney(player.getMoney() + 10000);
@@ -508,6 +510,18 @@ public class Game {
                         vsZombie = true;
                         System.out.println("要打多少");
                         autoZombieCount = Integer.valueOf(SCANNER.nextLine());
+                    }
+                }
+                case 7 -> {
+                    System.out.println("血量：");
+                    float hp = Float.parseFloat(SCANNER.nextLine());
+                    for(Enemy enemy : turn.getEnemies()){
+                        if(enemy instanceof Trio trio){
+                            for(TrioPart part : trio.getTrioParts()){
+                                part.setHp(hp);
+                                System.out.println("已将" + part.getName() + "的血量设置为" + hp);
+                            }
+                        }
                     }
                 }
             }

@@ -19,6 +19,10 @@ public class Trio extends Enemy {
         currentPart = trioParts[0];
     }
 
+    public TrioPart[] getTrioParts() {
+        return trioParts;
+    }
+
     public TrioPart getCurrentPart() {
         return currentPart;
     }
