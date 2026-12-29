@@ -4,6 +4,7 @@ import com.game.unit.Enemy;
 import com.game.unit.UnitImpl;
 
 public class Trio extends Enemy {
+    private UnitImpl attacker;
     private TrioPart currentPart;
     private final TrioPart[] trioParts = {
             new TrioPart(getMaxHp() / 3,getDamage() / 3,"部位一"),
@@ -19,8 +20,14 @@ public class Trio extends Enemy {
     @Override
     public void setHp(float hp) {
         if(currentPart != null){
-            currentPart.setHp(hp / 3);
+            if(attacker != null) {
+                currentPart.setHp((currentPart.getHp() - attacker.getDamage()) / 3);
+            }
         }
+    }
+
+    public void setAttacker(UnitImpl attacker) {
+        this.attacker = attacker;
     }
 
     @Override

@@ -38,11 +38,11 @@ public class Turn {
             enemies.add(new Zombie());
             return true;
         }
-        else if(Constants.RANDOM.nextInt(100) <= 45){
+        if(Constants.RANDOM.nextInt(100) <= 45){
             enemies.add(new Ghost());
             return true;
         }
-        else if(Constants.RANDOM.nextInt(100) <= 45){
+        if(Constants.RANDOM.nextInt(100) <= 45){
             enemies.add(new Trio());
             return true;
         }
