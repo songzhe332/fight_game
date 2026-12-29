@@ -60,7 +60,7 @@ public class Turn {
         Zombie placeHolder = new Zombie();
         placeHolder.setPlaceHolder(true);
         int actualCount = 0;
-        for(int i = 1; i < enemyCount;i ++){
+        for(int i = 1; i <= enemyCount;i ++){
             if(genEnemy()) {
                 actualCount++;
             }
