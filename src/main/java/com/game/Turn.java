@@ -81,9 +81,18 @@ public class Turn {
                 enemyMove();
                 tickBleeding();
                 tickField();
+                tickTrio();
             }
         }
         cleanup();
+    }
+
+    public void tickTrio() {
+        for(Enemy enemy : enemies){
+            if(enemy instanceof Trio trio){
+                trio.tickTrioDie();
+            }
+        }
     }
 
     public Field getCurrentField() {

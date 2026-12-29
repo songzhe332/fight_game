@@ -19,10 +19,6 @@ public class Trio extends Enemy {
 
     @Override
     public void setHp(float hp) {
-        if(diedParts >= 3){
-            super.setHp(0.0f);
-            System.out.println("所有部位均已阵亡，三位一体被消灭！");
-        }
         if(currentPart != null){
             if(attacker != null) {
                 currentPart.setHp((currentPart.getHp() - attacker.getDamage()) / 3);
@@ -34,13 +30,20 @@ public class Trio extends Enemy {
         this.attacker = attacker;
     }
 
-    @Override
-    public void attack(UnitImpl target) {
+    public void tickTrioDie(){
         for(TrioPart part : trioParts){
             if(part.getHp() <= 0){
                 diedParts ++;
             }
         }
+        if(diedParts >= 3){
+            super.setHp(0.0f);
+            System.out.println("所有部位均已阵亡，三位一体被消灭！");
+        }
+    }
+
+    @Override
+    public void attack(UnitImpl target) {
         currentPart.attack(target);
         int currentIndex = 0;
         for(int i = 0;i < trioParts.length;i ++){
