@@ -18,12 +18,8 @@ public class Gemini extends Enemy {
         Game.getGame().getTurn().getEnemies().add(another);
     }
 
-    @Override
-    public void setDied(boolean died) {
-        if(another.getHp() <= 0 && this.getHp() <= 0) {
-            System.out.println("双子全部阵亡");
-            super.setDied(died);
-        }
+    public Gemini getAnother() {
+        return another;
     }
 
     @Override

@@ -161,6 +161,14 @@ public class Turn {
         for(Enemy enemy : enemies){
             if(enemy.getHp() <= 0){
                 if(!alReadyDied.contains(enemy)) {
+                    if(enemy instanceof Gemini gemini){
+                        if(gemini.getAnother() != null && gemini.getAnother().getHp() > 0){
+                            continue;
+                        }
+                        else {
+                            System.out.println("双子全部阵亡");
+                        }
+                    }
                     diedEnemyCount++;
                     alReadyDied.add(enemy);
                     enemy.setDied(true);
