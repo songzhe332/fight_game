@@ -457,7 +457,7 @@ public class Game {
             }
         }
         else {
-            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战、5 创建实体、6 开启自动模式、7 设置三位一体的三个部位的血量、8 加入新怪物");
+            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战、5 创建实体、6 开启自动模式、7 设置三位一体的三个部位的血量、8 加入新敌方单位");
             int input = !isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.CHEAT);
             switch (input){
                 case 1 -> player.setMoney(player.getMoney() + 10000);
@@ -531,8 +531,22 @@ public class Game {
                     for(Enemies enemy : Enemies.values()){
                         if(enemy.toString().toLowerCase().equals(type)) {
                             try {
-                                Constructor<? extends Enemy> constructor = enemy.getType().getDeclaredConstructor();
-                                Enemy e = constructor.newInstance();
+                                Constructor<? extends Enemy> constructor;
+                                Enemy e;
+                                if(enemy.isHasParameter()){
+                                    constructor = enemy.getType().getDeclaredConstructor(float.class,float.class,String.class);
+                                    System.out.println("血量：");
+                                    float hp = Float.parseFloat(SCANNER.nextLine());
+                                    System.out.println("伤害：");
+                                    float damage = Float.parseFloat(SCANNER.nextLine());
+                                    System.out.println("名字：");
+                                    String name = SCANNER.nextLine();
+                                    e = constructor.newInstance(hp,damage,name);
+                                }
+                                else {
+                                    constructor = enemy.getType().getDeclaredConstructor();
+                                    e = constructor.newInstance();
+                                }
                                 turn.getEnemies().add(e);
                                 System.out.println("创建成功");
                                 break;
