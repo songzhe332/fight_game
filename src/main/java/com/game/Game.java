@@ -67,7 +67,7 @@ public class Game {
                 } catch (NumberFormatException e) {}
             }
         }
-        Game game = new Game();
+        game = new Game();
         game.run();
     }
 
