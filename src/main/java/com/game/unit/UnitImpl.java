@@ -35,6 +35,10 @@ public abstract class UnitImpl implements Unit{
         setHp(hp);
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public float getHp() {
         return hp;
     }

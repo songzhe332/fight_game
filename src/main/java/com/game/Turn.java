@@ -7,10 +7,13 @@ import com.game.unit.Enemy;
 import com.game.unit.Healer;
 import com.game.unit.UnitImpl;
 import com.game.unit.animal.Tiger;
-import com.game.unit.enemy.ghost.Ghost;
+import com.game.unit.enemy.Enemies;
+import com.game.unit.enemy.gemini.Gemini;
 import com.game.unit.enemy.trio.Trio;
 import com.game.unit.enemy.zombie.Zombie;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 
 public class Turn {
@@ -34,17 +37,23 @@ public class Turn {
     }
 
     public boolean genEnemy(){
-        if(Constants.RANDOM.nextInt(100) <= 75){
-            enemies.add(new Zombie());
-            return true;
-        }
-        if(Constants.RANDOM.nextInt(100) <= 45){
-            enemies.add(new Ghost());
-            return true;
-        }
-        if(Constants.RANDOM.nextInt(100) <= 45){
-            enemies.add(new Trio());
-            return true;
+        for(Enemies enemyType : Enemies.values()){
+            if(enemyType.isCanSummon()){
+                try {
+                    if(Constants.RANDOM.nextInt(100) <= enemyType.getRate()) {
+                        Constructor<? extends Enemy> constructor = enemyType.getType().getDeclaredConstructor();
+                        Enemy enemy = constructor.newInstance();
+                        enemies.add(enemy);
+                        if(enemy instanceof Gemini gemini){
+                            gemini.summonAnother();
+                        }
+                        return true;
+                    }
+                } catch (NoSuchMethodException | InstantiationException | IllegalAccessException |
+                         InvocationTargetException e) {
+                    System.out.println(enemyType.getName() + "生成失败");
+                }
+            }
         }
         return false;
     }
