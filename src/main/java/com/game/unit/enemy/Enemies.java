@@ -1,7 +1,6 @@
 package com.game.unit.enemy;
 
 import com.game.unit.Enemy;
-import com.game.unit.debug.Debugger;
 import com.game.unit.enemy.ghost.Ghost;
 import com.game.unit.enemy.trio.Trio;
 import com.game.unit.enemy.trio.TrioPart;

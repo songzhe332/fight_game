@@ -34,6 +34,7 @@ public class Trio extends Enemy {
                 if(!diedPartList.contains(part)) {
                     diedPartList.add(part);
                     diedParts++;
+                    this.setHp(Math.max(1,this.getHp() - this.getMaxHp() / 3));
                     System.out.println(part.getName() + "已阵亡");
                 }
             }
