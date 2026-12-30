@@ -420,12 +420,13 @@ public class Game {
 
     public void viewMore(){
         StringBuilder moreBuilder = new StringBuilder();
-        moreBuilder.append("1 查看玩家信息、2 作弊菜单");
+        moreBuilder.append("1 查看玩家信息、2 作弊菜单、3 boss列表");
         System.out.println(moreBuilder);
         int input = !isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.MORE);
         switch (input){
             case 1 -> showPlayerInfo();
             case 2 -> showCheatMenu();
+            case 3 -> noImpl();
         }
     }
 
