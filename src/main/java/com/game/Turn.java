@@ -171,6 +171,9 @@ public class Turn {
                             gemini.getAnother().setHp(0);
                             //另一半死后自己强制阵亡
                             gemini.setHp(0);
+                            if(!gemini.isDied()){
+                                tickDeath();
+                            }
                             System.out.println("双子全部阵亡");
                         }
                     }
