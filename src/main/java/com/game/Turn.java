@@ -165,7 +165,7 @@ public class Turn {
                         if(gemini.getAnother() != null && gemini.getAnother().getHp() > 0){
                             continue;
                         }
-                        else {
+                        else if(gemini.getAnother() == null){
                             System.out.println("双子全部阵亡");
                         }
                     }
