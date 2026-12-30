@@ -12,7 +12,7 @@ public class Gemini extends Enemy {
     }
 
     public void summonAnother(){
-        Gemini another = new Gemini();
+        another = new Gemini();
         this.setName("双子a");
         another.setName("双子b");
         Game.getGame().getTurn().getEnemies().add(another);
