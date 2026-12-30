@@ -2,6 +2,7 @@ package com.game.unit.enemy.trio;
 
 import com.game.unit.Enemy;
 import com.game.unit.UnitImpl;
+import com.game.unit.enemy.Enemies;
 
 import java.util.ArrayList;
 
@@ -15,7 +16,7 @@ public class Trio extends Enemy {
     private final ArrayList<TrioPart> diedPartList = new ArrayList<>();
     private int diedParts;
     public Trio() {
-        super(135.0f, 7.0f, "三位一体");
+        super(135.0f, 7.0f, Enemies.TRIO.getName());
         currentPart = trioParts[0];
     }
 

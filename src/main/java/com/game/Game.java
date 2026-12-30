@@ -8,6 +8,7 @@ import com.game.unit.animal.Bear;
 import com.game.unit.animal.Rabbit;
 import com.game.unit.animal.Tiger;
 import com.game.unit.debug.Debugger;
+import com.game.unit.enemy.Enemies;
 import com.game.unit.enemy.trio.Trio;
 import com.game.unit.enemy.trio.TrioPart;
 import com.game.unit.fairy.Fairy;
@@ -456,7 +457,7 @@ public class Game {
             }
         }
         else {
-            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战、5 创建实体、6 开启自动模式、7 设置三位一体的三个部位的血量");
+            System.out.println("1 获取10000金币、2 获取100罪恶值、3 强制取消作弊、4 海量僵尸对战、5 创建实体、6 开启自动模式、7 设置三位一体的三个部位的血量、8 加入新怪物");
             int input = !isAutoMode() ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.CHEAT);
             switch (input){
                 case 1 -> player.setMoney(player.getMoney() + 10000);
@@ -520,6 +521,23 @@ public class Game {
                             for(TrioPart part : trio.getTrioParts()){
                                 part.setHpAndMaxHp(hp);
                                 System.out.println("已将" + part.getName() + "的血量设置为" + hp);
+                            }
+                        }
+                    }
+                }
+                case 8 -> {
+                    System.out.println("类型");
+                    String type = SCANNER.nextLine();
+                    for(Enemies enemy : Enemies.values()){
+                        if(enemy.toString().toLowerCase().equals(type)) {
+                            try {
+                                Constructor<? extends Enemy> constructor = enemy.getType().getDeclaredConstructor();
+                                Enemy e = constructor.newInstance();
+                                turn.getEnemies().add(e);
+                                System.out.println("创建成功");
+                                break;
+                            } catch (NoSuchMethodException | InvocationTargetException | InstantiationException | IllegalAccessException e) {
+                                System.err.println("创建失败！");
                             }
                         }
                     }
