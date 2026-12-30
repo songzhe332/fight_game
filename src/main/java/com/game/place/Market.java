@@ -5,6 +5,7 @@ import com.game.Game;
 import com.game.Inventory;
 import com.game.Player;
 import com.game.item.Apple;
+import com.game.item.Bomb;
 import com.game.item.Item;
 
 import java.util.ArrayList;
@@ -15,6 +16,7 @@ public class Market extends Place{
     public Market(String name) {
         super(name);
         items.add(new Apple(5,"苹果"));
+        items.add(new Bomb(10,"炸弹"));
     }
 
     public void unlockItem(Item item){
