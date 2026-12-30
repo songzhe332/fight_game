@@ -169,6 +169,8 @@ public class Turn {
                         }
                         else if(gemini.getAnother() != null && gemini.getAnother().isFakeDied()){
                             gemini.getAnother().setHp(0);
+                            gemini.getAnother().setFakeDied(false);
+                            gemini.setFakeDied(false);
                             System.out.println("双子全部阵亡");
                         }
                     }
