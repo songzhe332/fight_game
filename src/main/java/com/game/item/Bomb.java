@@ -10,7 +10,8 @@ public class Bomb extends Item{
     @Override
     public boolean use() {
         if(super.use()){
-            Game.getGame().getTurn().getEnemies().forEach(enemy -> enemy.setHp(enemy.getHp() - 10));
+            Game.getGame().getTurn().getEnemies().forEach(enemy -> enemy.setHp(enemy.getHp() - 5));
+            Game.getGame().getTurn().getControllablesInTeam().forEach(controllable -> controllable.setHp(controllable.getHp() - 10));
             System.out.println("炸弹爆炸了");
             return true;
         }
