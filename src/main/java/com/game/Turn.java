@@ -172,7 +172,7 @@ public class Turn {
                             if(!gemini.getAnother().isDied()){
                                 gemini.getAnother().setHp(0);
                                 diedEnemyCount++;
-                                alReadyDied.add(gemini.getAnother());
+                                enemies.remove(gemini.getAnother());
                                 gemini.getAnother().setDied(true);
                             }
                             System.out.println("双子全部阵亡");
