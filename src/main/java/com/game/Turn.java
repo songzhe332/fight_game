@@ -171,7 +171,7 @@ public class Turn {
                             gemini.getAnother().setHp(0);
                             gemini.getAnother().setFakeDied(false);
                             gemini.setFakeDied(false);
-                            System.out.println("双子全部阵亡");
+                            System.out.println("双子全部阵亡、等待对方阵亡中...");
                         }
                     }
                     diedEnemyCount++;
