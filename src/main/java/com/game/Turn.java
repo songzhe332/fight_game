@@ -163,6 +163,7 @@ public class Turn {
                 if(!alReadyDied.contains(enemy)) {
                     if(enemy instanceof Gemini gemini){
                         if(gemini.getAnother() != null && gemini.getAnother().getHp() > 0){
+                            gemini.setHp(1);
                             continue;
                         }
                         else if(gemini.getAnother() == null){
