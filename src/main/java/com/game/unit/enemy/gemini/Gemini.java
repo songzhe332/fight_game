@@ -7,8 +7,17 @@ import com.game.unit.enemy.Enemies;
 
 public class Gemini extends Enemy {
     private Gemini another;
+    private boolean isFakeDied;
     public Gemini() {
         super(150.0f, 15.0f, Enemies.GEMINI.getName());
+    }
+
+    public boolean isFakeDied() {
+        return isFakeDied;
+    }
+
+    public void setFakeDied(boolean fakeDied) {
+        isFakeDied = fakeDied;
     }
 
     public void summonAnother(){

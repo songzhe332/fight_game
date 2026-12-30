@@ -162,11 +162,12 @@ public class Turn {
             if(enemy.getHp() <= 0){
                 if(!alReadyDied.contains(enemy)) {
                     if(enemy instanceof Gemini gemini){
-                        if(gemini.getAnother() != null && gemini.getAnother().getHp() > 0){
+                        if(gemini.getAnother() != null && gemini.getAnother().getHp() > 0 && !gemini.getAnother().isFakeDied()){
                             gemini.setHp(1);
+                            gemini.setFakeDied(true);
                             continue;
                         }
-                        else if(gemini.getAnother() == null){
+                        else if(gemini.getAnother().isFakeDied() || gemini.getAnother() == null){
                             System.out.println("双子全部阵亡");
                         }
                     }
