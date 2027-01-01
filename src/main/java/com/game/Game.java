@@ -29,7 +29,8 @@ public class Game {
             new Market("超市"),
             new MoneyTree("摇钱树"),
             new Forest("森林"),
-            new Village("村庄")
+            new Village("村庄"),
+            new FlowerForest("花朵森林")
     };
     private Player player = new Player(new Inventory());
     private static Game game;
@@ -88,6 +89,10 @@ public class Game {
                 System.out.println("此处有辐射！");
             }
         }
+    }
+
+    public Place getCurrentPlace() {
+        return currentPlace;
     }
 
     public enum AutoState{
@@ -270,12 +275,19 @@ public class Game {
         return (T)Integer.valueOf(0);
     }
 
+    public void tickFlowerForest(){
+        if(currentPlace instanceof FlowerForest flowerForest){
+            flowerForest.growFlower();
+        }
+    }
+
     public void run(){
         isRunning = true;
         currentPlace = places[0];
         while(isRunning) {
             validateItem();
             tickNuke();
+            tickFlowerForest();
             System.out.println("请选择操作，1 开始战斗、2 编辑编队、3 查看敌我信息、4 与场景交互、5 前往某处场景、6 更多、7 退出");
             try {
                 int input = !isAutoMode ? Integer.parseInt(SCANNER.nextLine()) : calcAutoChoice(AutoState.MAIN);

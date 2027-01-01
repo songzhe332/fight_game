@@ -397,7 +397,8 @@ public class Turn {
                     .append(enemy.getHp())
                     .append("\t")
                     .append("攻击力：")
-                    .append(enemy.getDamage());
+                    .append(enemy.getDamage())
+                    .append("\n");
         }
 
         System.out.println(statusBuilder);
