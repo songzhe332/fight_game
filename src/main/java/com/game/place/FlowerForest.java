@@ -49,14 +49,20 @@ public class FlowerForest extends Place{
     }
 
     public void fertilize(){
-        for(Item item : Game.getGame().getPlayer().getInventory().getItems()){
-            if(item instanceof Shit shit){
-                shit.setCount(shit.getCount() - 1);
-                for(Flower flower : flowers){
-                    flower.setState(flower.nextState(flower.getState()));
-                    System.out.println("为" + flower.getName() + "施肥了");
+        ArrayList<Item> items = Game.getGame().getPlayer().getInventory().getItems();
+        if(items.stream().anyMatch(item -> item instanceof Shit)) {
+            for (Item item : items) {
+                if (item instanceof Shit shit) {
+                    shit.setCount(shit.getCount() - 1);
+                    for (Flower flower : flowers) {
+                        flower.setState(flower.nextState(flower.getState()));
+                        System.out.println("为" + flower.getName() + "施肥了");
+                    }
                 }
             }
+        }
+        else {
+            System.out.println("没有肥料");
         }
     }
 
