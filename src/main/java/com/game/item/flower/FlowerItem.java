@@ -6,4 +6,9 @@ public abstract class FlowerItem extends Item {
     public FlowerItem(float price, String name) {
         super(price, name);
     }
+
+    @Override
+    public boolean use() {
+        return false;
+    }
 }
