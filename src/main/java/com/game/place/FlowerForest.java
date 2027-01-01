@@ -37,6 +37,11 @@ public class FlowerForest extends Place{
         }
     }
 
+    @Override
+    public void enter() {
+        ((Market)Game.getGame().getPlace(Market.class)).unlockItem(MoneyTree.shit);
+    }
+
     public void collect(){
         for(Flower flower : flowers){
             if(flower.getState().equals(Flower.State.BIG)){
