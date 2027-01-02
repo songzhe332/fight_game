@@ -6,7 +6,7 @@ import com.game.unit.Controllable;
 public class Apple extends Item{
     private static final float HEALTH_RESUME = 5;
     public Apple(float price,String name) {
-        super(price,name);
+        super(price,name,true);
     }
 
     @Override

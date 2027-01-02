@@ -4,7 +4,7 @@ import com.game.Game;
 
 public class Bomb extends Item{
     public Bomb(float price, String name) {
-        super(price, name);
+        super(price, name,true);
     }
 
     @Override

@@ -6,11 +6,12 @@ public abstract class Item implements Cloneable{
     private float price;
     private String name;
     private int count = 1;
-    private boolean canUse = true;
+    private boolean canUse;
 
-    public Item(float price,String name){
+    public Item(float price,String name,boolean canUse){
         this.price = price;
         this.name = name;
+        this.canUse = canUse;
     }
 
     public float getPrice() {

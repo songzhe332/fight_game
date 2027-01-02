@@ -5,7 +5,7 @@ import com.game.unit.Controllable;
 
 public class Shit extends Item{
     public Shit(float price, String name) {
-        super(price, name);
+        super(price, name,true);
     }
 
     @Override
